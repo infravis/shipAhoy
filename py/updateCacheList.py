@@ -4,7 +4,7 @@ import os
 # e.g. "python ../py/updateCacheList.py"
 # This will update ./src/sw.js
 
-rootPaths = [".", "../lib", "../resources"]
+rootPaths = [".", "../lib", "../resources", "../translations"]
 
 allFiles = []
 for rootPath in rootPaths:

@@ -12,6 +12,7 @@ import CameraControls from "../lib/camera-controls.module.min.js";
 import { ParticleSystem } from "./particles.js";
 import { OutputFlow } from "./outputFlow.js";
 import { createCameraAnimation, exportDomeVideo } from "./domeExport.js";
+import { language, lookup, t } from "./i18n.js";
 
 window.exportDomeVideo = (
     resolution = 800, duration = 5, framerate = 60, preview = false, eyeSep = 0.064, tilt = 27
@@ -71,9 +72,12 @@ const clock = new THREE.Clock();
 const seaTime = uniform(0);
 let seaMovementEnabled = true;
 const seaMovementButton = document.getElementById("seaMovementButton");
+function updateSeaMovementButtonTitle() {
+    seaMovementButton.title = t(seaMovementEnabled ? "controls.pauseSeaMovement" : "controls.resumeSeaMovement");
+}
 seaMovementButton.addEventListener("click", () => {
     seaMovementEnabled = !seaMovementEnabled;
-    seaMovementButton.title = seaMovementEnabled ? "Pause sea movement" : "Resume sea movement";
+    updateSeaMovementButtonTitle();
     seaMovementButton.setAttribute("aria-pressed", String(seaMovementEnabled));
 });
 
@@ -81,6 +85,8 @@ function updateSeaMovementButtonVisibility() {
     const startScreenVisible = document.getElementById("startScreen").style.display !== "none";
     const annotationOpen = document.getElementById("infobox").style.display !== "none";
     seaMovementButton.style.display = !startScreenVisible && !annotationOpen ? "inline-flex" : "none";
+    // The annotation panel's close button sits in the same corner
+    document.getElementById("languageSwitcher").style.display = annotationOpen ? "none" : "";
 }
 
 const raycaster = new THREE.Raycaster();
@@ -97,7 +103,7 @@ const merchantFleetSource = `
     <div class="stat-citation">IMO register analytics by Marine Benchmark using source data from S&P Global</div>
 `;
 
-const ships = [
+const shipSources = [
     {
         name: "container",
         displayName: "Container ship",
@@ -174,6 +180,39 @@ const ships = [
 
     }
 ];
+
+// Working copies of the ships, translated. They are updated in place on a
+// language change because other code keeps references to them (and loadShip
+// stores the 3D model on them).
+const ships = shipSources.map(ship => ({ ...ship, ...localizeShip(ship) }));
+
+/**
+ * Apply translations/<lang>.json to a ship. English uses the texts above.
+ * shipDensityDataName is left alone: it is a column name in the data.
+ */
+function localizeShip(ship) {
+    if (language === "en") return ship;
+    const tr = lookup(`ships.${ship.name}`);
+    if (!tr) return ship;
+
+    const out = { ...ship };
+    for (const field of ["displayName", "description", "descriptionSource"]) {
+        if (typeof tr[field] === "string") out[field] = tr[field];
+    }
+    out.stats = Object.fromEntries(Object.entries(ship.stats ?? {}).map(([key, stat]) => {
+        const trStat = tr.stats?.[key];
+        if (!trStat || typeof stat !== "object") return [key, stat];
+        const localized = { ...stat };
+        for (const field of ["value", "labelInfo", "valueInfo"]) {
+            if (field in stat && trStat[field] !== undefined) localized[field] = trStat[field];
+        }
+        return [key, localized];
+    }));
+    if (ship.statInfoLabel && tr.statInfoLabel) {
+        out.statInfoLabel = { ...ship.statInfoLabel, ...tr.statInfoLabel };
+    }
+    return out;
+}
 
 function advanceShip(step) {
     const name = currentShip ? currentShip.name : ships[0].name;
@@ -600,6 +639,22 @@ window.selectAnnotationByName = (annotationName) => {
     if (sprite) selectAnnotation(sprite.annotation);
 }
 
+/**
+ * Fill the annotation panel's texts (title, body and chart caption)
+ */
+function showAnnotationText(a) {
+    document.getElementById("textbox").innerHTML =
+        `<h2>${a.spec.title ?? a.spec.name}</h2>` + `<div id="body-text">${a.content}</div>`;
+
+    const legend = document.getElementById("plotCaption");
+    if (a.spec.plotCaption) {
+        legend.style.display = "block";
+        legend.innerHTML = a.spec.plotCaption;
+    } else {
+        legend.style.display = "none";
+    }
+}
+
 function selectAnnotation(a) {
     if (!currentShip || !a) return;
 
@@ -626,8 +681,7 @@ function selectAnnotation(a) {
         true
     );
 
-    document.getElementById("textbox").innerHTML =
-        `<h2>${a.spec.name}</h2>` + `<div id="body-text">${a.content}</div>`;
+    showAnnotationText(a);
     document.getElementById("infobox").style.display = "flex";
     updateSeaMovementButtonVisibility();
 
@@ -635,20 +689,13 @@ function selectAnnotation(a) {
 
     plotView.plot(a);
 
-    const legend = document.getElementById("plotCaption");
-    if (a.spec.plotCaption) {
-        legend.style.display = "block";
-        legend.innerHTML = a.spec.plotCaption;
-    } else {
-        legend.style.display = "none";
-    }
-
     clearDetailModel();
     if (a.spec.model !== undefined) {
-        gltfLoader.load(a.spec.model, function (gltf) {
+        loadDetailModel(a.spec.model).then(gltf => {
             if (requestId !== detailModelRequestId || currentShip?.name !== shipName) return;
 
             detailModel = gltf.scene;
+            detailModel.position.copy(detailModel.userData.basePosition);
             if (a.spec.shipTypes?.[currentShip.name]?.modelTranslation) {
                 detailModel.position.add(
                     a.spec.shipTypes[currentShip.name].modelTranslation
@@ -664,7 +711,7 @@ function selectAnnotation(a) {
                 }
                 mixers.push(detailMixer);
             }
-        });
+        }).catch(error => console.error(error));
     }
 
     water.visible = !a.spec.hideWater;
@@ -721,12 +768,28 @@ function clearAnnotationSelection() {
     onWindowResize();
 }
 
+// Detail models (anchor, container, ...) are loaded once and reused.
+// Loading them again on every click kept piling up GPU memory.
+const detailModelCache = new Map();
+function loadDetailModel(path) {
+    if (!detailModelCache.has(path)) {
+        const promise = gltfLoader.loadAsync(path).then(gltf => {
+            gltf.scene.userData.basePosition = gltf.scene.position.clone();
+            return gltf;
+        });
+        promise.catch(() => detailModelCache.delete(path));
+        detailModelCache.set(path, promise);
+    }
+    return detailModelCache.get(path);
+}
+
 function clearDetailModel() {
     modelGroup.remove(detailModel);
     detailModel = undefined;
 
     if (detailMixer) {
         detailMixer.stopAllAction();
+        detailMixer.uncacheRoot(detailMixer.getRoot());
         const mixerIndex = mixers.indexOf(detailMixer);
         if (mixerIndex !== -1) mixers.splice(mixerIndex, 1);
         detailMixer = undefined;
@@ -760,7 +823,7 @@ function onPointerMove(event) {
             highlightedAnnotation.scale.setScalar(annotationSizeHighlight);
             highlightedAnnotation.material.color.set('#f00');
 
-            annotationLabel.innerHTML = highlightedAnnotation.annotation.spec.name;
+            annotationLabel.innerHTML = highlightedAnnotation.annotation.spec.title ?? highlightedAnnotation.annotation.spec.name;
             annotationLabel.style.display = "block";
 
             const p = highlightedAnnotation.position.clone().project(camera);
@@ -796,7 +859,20 @@ function onWindowResize() {
  * @param {number} timestamp Timestamp in milliseconds (not used here)
  * @param {number} delta Time delta in seconds since last frame
  */
-function animate(timestamp, delta = clock.getDelta()) {
+// While the ship selector covers the scene, the ocean behind it is only
+// redrawn at a low frame rate instead of keeping the GPU busy at full speed
+const COVERED_FRAME_MS = 1000 / 15;
+let lastFrameTime = -Infinity;
+
+function animate(timestamp, delta) {
+    // delta is only passed in when exporting video frames (domare.js)
+    if (delta === undefined) {
+        const covered = document.getElementById("startScreen").style.display !== "none";
+        if (covered && timestamp - lastFrameTime < COVERED_FRAME_MS) return;
+        lastFrameTime = timestamp;
+        delta = clock.getDelta();
+    }
+
     if (seaMovementEnabled) seaTime.value += delta;
 
     if (stats) {
@@ -830,6 +906,17 @@ function animate(timestamp, delta = clock.getDelta()) {
     }
 }
 
+// Language changed: translate the ships again and redraw open texts
+window.addEventListener("i18nchange", () => {
+    shipSources.forEach((source, i) => Object.assign(ships[i], localizeShip(source)));
+    updateSeaMovementButtonTitle();
+    annotationLabel.style.display = "none";
+    if (selectedAnnotation && document.getElementById("infobox").style.display !== "none") {
+        showAnnotationText(selectedAnnotation.annotation);
+        plotView.plot(selectedAnnotation.annotation);
+    }
+});
+
 backBtn.addEventListener("click", () => {
     loadShipRequestId++;
     detailModelRequestId++;
@@ -856,6 +943,7 @@ backBtn.addEventListener("click", () => {
     controls.setLookAt(...oceanOnlyLookAt, false);
 
     document.getElementById("startScreen").style.display = "flex";
+    updateSeaMovementButtonVisibility();
     window.dispatchEvent(new Event("shipselectoropen"));
 });
 

@@ -1,5 +1,6 @@
 
 /*global vegaEmbed */
+import {t} from "./i18n.js";
 
 class PlotView {
     constructor(elementId) {
@@ -31,17 +32,33 @@ class PlotView {
             return;
         }
         element.style.display = "block";
+        let embedSpec = spec;
         if (spec.data === undefined) {
             await this.dataReady;
             if (requestId !== this.requestId) return;
-            spec.data = {values: this.data};
+            // Not stored on the spec: it is re-translated on language change
+            embedSpec = {...spec, data: {values: this.data}};
         }
         // Embed the visualization in the container with id `vis`
-        vegaEmbed("#"+this.elementId, spec).then(res => {
+        vegaEmbed("#"+this.elementId, embedSpec, {i18n: chartActionLabels()}).then(res => {
             this.view = res.view;
             res.view.run();
         });
     }
+}
+
+/**
+ * Labels for the vega-embed actions menu
+ */
+function chartActionLabels() {
+    return {
+        CLICK_TO_VIEW_ACTIONS: t("charts.actions.viewActions"),
+        COMPILED_ACTION: t("charts.actions.viewCompiled"),
+        EDITOR_ACTION: t("charts.actions.openEditor"),
+        PNG_ACTION: t("charts.actions.savePng"),
+        SOURCE_ACTION: t("charts.actions.viewSource"),
+        SVG_ACTION: t("charts.actions.saveSvg")
+    };
 }
 
 export {PlotView};

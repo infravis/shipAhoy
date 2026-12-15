@@ -22,19 +22,6 @@ body {
   overflow-y: auto;
 }
 
-.action-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem;
-  padding-top: 0;
-  min-height: 0;
-}
-
-.start-footer.action-row {
-  padding-top: 20px;
-}
-
 #loader {
   position: fixed;
   z-index: 10000;
@@ -307,6 +294,20 @@ a {
   margin-top: 10px;
 }
 
+/* Follows an inline <span>, so it gets no spacing from it */
+#acknowledgementModal .ack-translation {
+  margin-top: var(--pico-typography-spacing-vertical, 1rem);
+}
+
+/* On phones the top-right buttons sit over the dialog's close button,
+   and "Change ship" over its bottom edge */
+@media (max-width: 768px) {
+  body:has(#acknowledgementModal[open]) #topControls,
+  body:has(#acknowledgementModal[open]) #backButton {
+    display: none !important;
+  }
+}
+
 #acknowledgementButton:hover {
   background: rgba(200, 200, 200, 0.8) !important;
 }
@@ -358,25 +359,43 @@ a {
   }
 }
 
+/* ---------- Ship selector (start screen) ---------- */
+
 #startScreen {
+  --ink: #111;
+  --ink-muted: #3d4a54;
+  --ink-soft: #4a5a66;
+  --line: rgba(18, 32, 43, 0.14);
+  --track: rgba(18, 32, 43, 0.12);
+  --fill: #5f7a8c;
+  --hover: rgba(18, 32, 43, 0.06);
+  --selected: rgba(18, 32, 43, 0.1);
+  --primary: #12202b;
+  --chip: rgba(255, 255, 255, 0.88);
+  --chip-hover: #e6ebee;
+  --focus: #12202b;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   position: fixed;
   inset: 0;
-  background: transparent;
   z-index: 9999;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  gap: 1rem;
+  box-sizing: border-box;
+  padding: clamp(0.75rem, 3vh, 3rem) clamp(0.75rem, 3vw, 4rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent;
 }
 
 #startScreen article.pico {
   width: 100%;
-  max-width: min(86vw, 3400px);
-  margin: 0 auto;
+  margin: auto !important;
+  padding: 0;
   flex: 0 0 auto;
+  background: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 #startScreen:not(.is-ready) article.pico {
@@ -384,103 +403,65 @@ a {
 }
 
 .start-body {
-  --selector-visual-size: clamp(360px, 34vw, 1400px);
-  margin-top: clamp(1rem, 2vh, 2.5rem);
-  margin-bottom: clamp(1.25rem, 3vh, 4rem);
-  padding: clamp(2.5rem, 4vw, 7rem) clamp(2rem, 4vw, 7rem) clamp(1.5rem, 3vw, 5rem);
-  background: rgba(255, 255, 255, 0.60);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 84em;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.5vw, 6rem);
+  font-family: var(--font-main);
+  font-size: clamp(1rem, 0.95vw, 1.8rem);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
-  position: relative;
-  width: 100%;
-  font-size: clamp(1rem, 0.95vw, 1.8rem);
 }
 
-.start-footer {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  background: #222;
-  color: #f0f0f0;
+/* One column: name, ship, stats, description */
+.selector-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "lang"
+    "name"
+    "visual"
+    "stats"
+    "desc";
+  row-gap: 1.5em;
+  justify-items: center;
+}
+
+#shipName {
+  grid-area: name;
+  margin: 0;
   font-family: var(--font-main);
-  font-weight: 400;
-  flex: 0 0 auto;
-  padding: 1.5rem;
+  font-size: clamp(1.75em, 6vw, 2.25em);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--primary);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.visual-col {
+  grid-area: visual;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
-  margin-top: auto;
-  box-sizing: border-box;
-}
-
-.footer-links {
-  display: grid;
-  gap: 0.75rem 1.5rem;
-  align-items: start;
-}
-
-.footer-col {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: #f0f0f0;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-family: var(--font-main);
-  font-weight: 400;
-}
-
-.footer-link:hover {
-  color: #ffffff;
-}
-
-.footer-link::before {
-  content: "→";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid #7b7b7b;
-  border-radius: 50%;
-  font-size: 0.95rem;
-  color: inherit;
-  font-family: var(--font-main);
-  font-weight: 400;
-}
-
-.footer-divider {
-  width: 1px;
-  align-self: stretch;
-  background: linear-gradient(#ffffff30, #ffffff70, #ffffff30);
-}
-
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.15rem;
-  text-transform: uppercase;
-  white-space: nowrap;
-  font-family: var(--font-main);
-  font-weight: 400;
-}
-
-.brand-sep {
-  opacity: 0.8;
+  gap: 1.25em;
+  width: 100%;
+  min-width: 0;
 }
 
 .visual-wrap {
   position: relative;
   aspect-ratio: 1 / 1;
-  width: var(--selector-visual-size);
-  margin: 0 auto;
+  /* Room for the map toggle pill above the circle */
+  margin-top: 2.9em;
+  width: min(100%, 58vh, 34em);
 }
 
 .visual-stage {
@@ -499,13 +480,35 @@ a {
   height: 100%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  /* visibility: hidden after the fade, so a hidden map canvas isn't drawn */
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease-out), visibility 0s linear 0.25s;
 }
 
 .visual-pane.is-active {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.25s var(--ease-out), visibility 0s;
   z-index: 2;
+}
+
+.preview-wrap {
+  border-radius: inherit;
+  background: transparent;
+}
+
+#previewImage {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  background: transparent;
+  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.42));
+  user-select: none;
 }
 
 #bgMapContainer {
@@ -514,155 +517,419 @@ a {
   background: white;
 }
 
+/* Spinner over the circle while the density map is created */
+.map-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.visual-stage.is-map-loading .map-loading {
+  opacity: 1;
+  visibility: visible;
+}
+
+.map-spinner {
+  width: 2.75em;
+  height: 2.75em;
+  border: 3px solid var(--track);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: map-spin 0.8s linear infinite;
+}
+
+@keyframes map-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-spinner { animation-duration: 2.4s; }
+}
+
 #bgMapContainer canvas {
+  display: block;
   width: 100% !important;
   height: 100% !important;
-  display: block;
 }
 
-.map-info-button {
-  position: absolute;
-  top: 1.5rem;
-  left: calc(50% + clamp(70px, 5.5vw, 180px));
-  z-index: 8;
-  width: clamp(24px, 1.6vw, 64px);
-  height: clamp(24px, 1.6vw, 64px);
+/* Controls around the ship preview: one frosted material, like the app's
+   other floating buttons (Change ship, sea movement, language) */
+#startScreen .view-toggle,
+#startScreen .map-info-button,
+#startScreen .arrow,
+#startScreen .enter-button {
   margin: 0;
-  padding: 0;
-  border: 0 !important;
-  background: transparent url("resources/info.svg") center / contain no-repeat !important;
-  box-shadow: none !important;
-  transform: translateY(-100%);
-  transition: transform 0.15s ease;
-}
-
-.map-info-button:hover,
-.map-info-button:focus-visible,
-.map-info-button:active {
-  transform: translateY(-100%) scale(1.12);
-}
-
-.preview-wrap {
-  border-radius: inherit;
-  background: transparent;
-}
-
-.view-toggle {
-  position: absolute;
-  left: 50%;
-  top: 1.5rem;
-  transform: translate(-50%, -100%);
-  z-index: 8;
-  width: auto;
-  margin: 0;
-  padding: clamp(6px, 0.45vw, 18px) clamp(12px, 0.9vw, 34px) !important;
-  border-radius: clamp(10px, 0.65vw, 24px) !important;
-  background: rgba(255, 255, 255, 0.82) !important;
-  color: #000 !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20) !important;
   font-family: var(--font-main);
-  font-size: clamp(0.82rem, 0.9vw, 2rem);
-  line-height: 1.2;
-  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  color: black !important;
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  border: 0 !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15), 0 0 20px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+
+#startScreen .view-toggle:hover,
+#startScreen .map-info-button:hover,
+#startScreen .arrow:hover:not(:disabled),
+#startScreen .enter-button:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+#startScreen button:focus-visible,
+#hudBars .stat-row.has-info:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px;
+}
+
+/* Map toggle + info: one joined pill centred above the circle */
+.view-tools {
+  position: absolute;
+  top: -0.75em;
+  left: 50%;
+  z-index: 4;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  display: flex;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15), 0 0 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#startScreen .view-toggle,
+#startScreen .map-info-button {
+  display: inline-flex;
+  align-items: center;
+  height: 2.4em;
+  font-size: 0.85em;
+  /* The pill itself carries the frosted surface */
+  background-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#startScreen .view-toggle:hover,
+#startScreen .map-info-button:hover {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+#startScreen .view-toggle {
+  padding: 0 0.9em 0 0.8em;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 999px 0 0 999px !important;
 }
 
 .view-toggle::before {
   content: "";
-  display: inline-block;
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.15em;
+  height: 1.15em;
   margin-right: 0.45em;
-  vertical-align: -0.22em;
   background: url("resources/switch.svg") center / contain no-repeat;
 }
 
-.view-toggle:hover {
-  background: #d3d8dc !important;
-}
-
-.view-toggle:active {
-  background: #d3dce4 !important;
-  transform: translate(-50%, -100%) scale(0.97);
-}
-
-.arrow {
-  position: fixed;
-  top: 50vh;
-  transform: translateY(-50%);
-  width: clamp(64px, 4.5vw, 180px);
-  height: clamp(64px, 4.5vw, 180px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0;
-  background: transparent !important;
-  color: transparent;
-  border: none !important;
-  cursor: pointer;
-  box-shadow: none !important;
-  z-index: 6;
-  padding: .5rem;
-  border-radius: 10px !important;
+#startScreen .map-info-button {
+  width: 2.6em;
+  padding: 0;
+  border-radius: 0 999px 999px 0 !important;
+  background-image: url("resources/info.svg") !important;
+  background-position: 45% center !important;
+  background-size: 1.2em !important;
   background-repeat: no-repeat !important;
-  background-position: center !important;
-  background-size: clamp(40px, 2.8vw, 112px) clamp(40px, 2.8vw, 112px) !important;
-  transition: transform 0.15s ease;
 }
 
-.arrow#prevShip {
+/* Previous / next: round buttons resting on the circle's left and right edges */
+#startScreen .arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 3em;
+  height: 3em;
+  padding: 0;
+  border-radius: 50% !important;
+  background-position: center !important;
+  background-size: 1.5em !important;
+  background-repeat: no-repeat !important;
+  transform: translateY(-50%);
+}
+
+#startScreen .arrow#prevShip {
   left: 0;
   background-image: url("resources/arrow_back.svg") !important;
+  /* arrow_back.svg draws its chevron in the left quarter of the canvas */
+  background-position: calc(50% + 0.38em) center !important;
 }
 
-.arrow#nextShip {
+#startScreen .arrow#nextShip {
   right: 0;
   background-image: url("resources/arrow_forward.svg") !important;
 }
 
-.arrow:disabled {
-  opacity: .35;
+#startScreen .arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.92);
+}
+
+#startScreen .arrow:disabled {
+  opacity: 0.35;
   cursor: default;
 }
 
-.arrow:hover,
-.arrow:focus-visible {
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  outline: 2px solid transparent;
-}
-
-@media (min-width:1025px) {
-  .selector-row {
-    display: grid;
-    grid-template-columns: var(--selector-visual-size) minmax(520px, 1fr);
-    column-gap: clamp(1.25rem, 3vw, 7rem);
-    align-items: center;
-    position: relative;
-    min-height: clamp(400px, 31vw, 1260px);
-  }
-
-  .info-col {
-    min-width: 0;
-  }
-}
-
-#shipName {
-  margin: 0 0 1.25rem;
-  font-family: system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial, "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  font-size: clamp(2.2rem, 2vw, 5rem);
+/* Enter: the one main action, alone under the ship */
+#startScreen .enter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-width: 10em;
+  height: 3em;
+  padding: 0 2em;
+  font-size: 1.05em;
   font-weight: 700;
-  line-height: 1.1;
-  color: black;
-  text-align: center;
+  border-radius: 999px !important;
 }
 
-#seaMovementButton {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 10000;
+#startScreen .enter-button::after {
+  content: "";
+  width: 1.1em;
+  height: 1.1em;
+  background: url("resources/arrow_forward.svg") center / contain no-repeat;
+  transition: transform 0.2s var(--ease-out);
+}
+
+#startScreen .enter-button:hover:not(:disabled)::after {
+  transform: translateX(0.2em);
+}
+
+#startScreen .enter-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+#startScreen .enter-button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* Stats */
+.stats-wrap {
+  grid-area: stats;
+  width: 100%;
+  max-width: 40em;
+}
+
+.hud-bars {
+  display: grid;
+  row-gap: 0.1em;
+  margin: 0;
+}
+
+/* #hudBars prefix: clickable rows get role="button", so undo the UI library's button styling */
+#hudBars .stat-row {
+  box-sizing: border-box;
+  width: auto;
+  margin: 0;
+  color: inherit;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  user-select: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.15em;
+  grid-template-areas:
+    "label value info"
+    "bar   bar   bar";
+  align-items: center;
+  column-gap: 0.6em;
+  row-gap: 0.25em;
+  padding: 0.3em 0.65em 0.4em;
+  font-family: var(--font-main);
+  font-size: 1em;
+  border-radius: 0.55em;
+  transition: background-color 0.15s ease;
+}
+
+.stat-label {
+  grid-area: label;
+  min-width: 0;
+  color: var(--ink-muted);
+}
+
+.stat-value {
+  grid-area: value;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.stat-bar {
+  grid-area: bar;
+  height: 0.3em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.stat-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fill);
+  transition: width 0.5s var(--ease-out);
+}
+
+#hudBars .stat-row.has-info {
+  cursor: pointer;
+}
+
+#hudBars .stat-row.has-info:hover {
+  background: var(--hover);
+}
+
+#hudBars .stat-row.is-selected {
+  background: var(--selected);
+}
+
+.stat-row.has-info::after {
+  content: "";
+  grid-area: info;
+  width: 1.15em;
+  height: 1.15em;
+  background: url("resources/info.svg") center / contain no-repeat;
+  opacity: 0.5;
+  transition: opacity 0.15s ease;
+}
+
+.stat-row.has-info:hover::after,
+.stat-row.has-info:focus-visible::after,
+.stat-row.is-selected::after {
+  opacity: 1;
+}
+
+/* Description / selected stat info */
+.ship-desc {
+  grid-area: desc;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--line);
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.stat-info-primary {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 400;
+}
+
+.stat-citation {
+  margin: 0;
+  font-size: 0.82em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.stat-info-primary + .stat-citation {
+  padding-top: 0.75em;
+}
+
+.ship-desc .stat-citation:not(:first-child) {
+  margin-top: 0.75em;
+}
+
+.ship-desc img {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  margin: 1.25em auto;
+}
+
+.ship-desc a {
+  overflow-wrap: anywhere;
+}
+
+/* Wide screens: ship on the left, details on the right */
+@media (min-width: 1025px) {
+  .selector-row {
+    grid-template-columns: auto minmax(0, 40em);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "name   name"
+      "visual stats"
+      "visual desc";
+    /* the language menu shares the header row, see #languageSwitcher */
+    justify-content: center;
+    justify-items: stretch;
+    column-gap: clamp(2rem, 4vw, 8rem);
+    row-gap: 1.25em;
+  }
+
+  /* Top of the map toggle lines up with the first stat on the right */
+  .visual-col {
+    align-self: start;
+    width: auto;
+  }
+
+  .start-body {
+    padding-block: clamp(1.25rem, 3.5vh, 5rem);
+  }
+
+  .visual-wrap {
+    width: min(36vw, 58vh);
+  }
+
+  #shipName {
+    justify-self: center;
+    margin-bottom: 0.25em;
+  }
+
+  .stats-wrap,
+  .ship-desc {
+    max-width: none;
+  }
+
+  /* Fixed height: switching between the description and a stat's info
+     must not resize the card (long texts scroll inside) */
+  .ship-desc {
+    height: 10.5em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(18, 32, 43, 0.3) transparent;
+  }
+
+  #hudBars .stat-row {
+    margin-inline: -0.65em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual-pane,
+  .stat-bar-fill,
+  #startScreen button {
+    transition: none;
+  }
 }
 
 #seaMovementButton[aria-pressed="false"] {
@@ -702,301 +969,67 @@ a {
   color: black !important;
 }
 
-.arrow:disabled {
-  opacity: .35;
-  cursor: default
-}
-
-#enterButton {
-  margin: 0;
-  bottom: clamp(25px, 2vw, 82px);
-  display: block;
-  border-radius: clamp(10px, 0.7vw, 28px) !important;
-  padding: clamp(6px, 0.55vw, 22px) clamp(4px, 1vw, 40px) !important;
-  background-color: rgb(255, 255, 255);
-  border-color: rgb(252, 252, 252);
-  color: black;
-  font-size: clamp(1rem, 1.05vw, 2.6rem);
-}
-
-.selector-row {
-  width: 100%;
-  display: grid;
-  align-items: start;
-  grid-template-columns: var(--selector-visual-size) minmax(520px, 1fr);
-  column-gap: clamp(1.5rem, 3vw, 7rem);
-  row-gap: clamp(1.25rem, 2vw, 4rem);
-}
-
-@media (max-width: 1200px) {
-  #startScreen {
-    overflow-y: auto;
-    padding-top: 1rem;
-  }
-
-  #startScreen article.pico {
-    max-width: calc(100vw - 2rem);
-  }
-
-  .start-body {
-    padding: 3rem 1.25rem 1.5rem;
-  }
-
-  .stats-wrap {
-    padding: 1rem 1.1rem;
-  }
-
-  .stat-bar {
-    right: 0 !important;
-  }
-
-  .selector-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    grid-template-columns: none;
-    column-gap: 0;
-    row-gap: 1rem;
-  }
-
-  .arrow#prevShip {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .arrow#nextShip {
-    position: absolute;
-    top: 50%;
-    right: -8px;
-    transform: translateY(-50%);
-  }
-
-  .visual-wrap {
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-  }
-
-  .action-row {
-    padding-bottom: 1rem;
-  }
-
-  body {
-    overflow: auto;
-  }
-
-  .ship-desc {
-    max-height: none;
-    overflow: visible;
-    overflow-wrap: anywhere;
-    padding: 1.25rem 1.25rem 1.5rem;
-    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
-    line-height: 1.5;
-    border-radius: .75rem;
-  }
-
-  .enter-button {
-    width: auto;
-    min-width: 8rem;
-    max-width: 45%;
-    padding-inline: 1.25rem !important;
-  }
-
-  .start-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-top: 1rem;
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .footer-links {
-    width: 100%;
-  }
-
-  .footer-divider {
-    display: none;
-  }
-}
-
-#previewCanvas {
-  position: relative;
-  z-index: 1;
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  border-radius: inherit;
-  background: transparent;
-  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.42));
-}
-
-.enter-button {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  width: 30%;
-  max-width: clamp(260px, 12vw, 500px);
-  border-radius: clamp(10px, 0.65vw, 24px) !important;
-  background: rgba(255, 255, 255, 0.82) !important;
-  color: #000 !important;
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2) !important;
-  font-family: var(--font-main);
-  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.enter-button:hover:not(:disabled) {
-  background: #d3d8dc !important;
-}
-
-.enter-button:active:not(:disabled) {
-  background: #d3dce4 !important;
-  transform: translateX(-50%) scale(0.97);
-}
-
-.stats-wrap {
-  width: 100%;
-  align-self: stretch;
-  border-radius: .75rem;
-  padding-right: clamp(1rem, 1.2vw, 3rem);
+/* Top-right controls: sea movement + language */
+#topControls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.ship-desc {
-  max-height: none;
-  overflow: visible;
-  overflow-wrap: anywhere;
-  padding: 1.25rem 1.25rem 1.5rem;
-}
-
-.info-row {
-  margin-top: clamp(1.5rem, 2vw, 5rem);
-}
-
-.hud-bars {
-  position: static;
-  width: 100%;
-  box-sizing: border-box;
-  display: grid;
-  row-gap: clamp(3px, 0.45vw, 18px);
-}
-
-.stat-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
   align-items: center;
-  min-height: clamp(34px, 2.5vw, 104px);
-  padding: clamp(6px, 0.5vw, 20px) 0;
-  font-family: var(--font-main);
-  font-size: clamp(1rem, 1.05vw, 2.6rem);
-  font-weight: 500;
-  gap: clamp(8px, 0.75vw, 32px);
-  overflow: visible;
-  border-radius: clamp(12px, 0.8vw, 32px);
+  gap: 10px;
 }
 
-.stat-row>* {
-  position: relative;
-  z-index: 2;
-}
-
-.stat-bar {
-  position: absolute;
-  top: clamp(3px, 0.25vw, 12px);
-  left: 0px;
-  right: 0;
-  bottom: clamp(3px, 0.25vw, 12px);
-  border-radius: clamp(12px, 0.8vw, 32px);
-  background: rgba(0, 85, 170, 0.05);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  z-index: 1;
-}
-
-.stat-bar-fill {
-  width: 0%;
-  height: 100%;
-  background: #a2b2be;
-  border-radius: inherit;
-  transition: width 0.2s ease;
-}
-
-.stat-label {
-  padding-left: clamp(5px, 0.55vw, 24px);
-  opacity: 0.9;
-  justify-self: start;
-}
-
-.stat-value {
-  opacity: 0.9;
-  padding-right: clamp(10px, 0.75vw, 32px);
-  justify-self: end;
-}
-
-.stat-row.has-info {
+#topControls #seaMovementButton,
+#languageSwitcher select {
+  position: static;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  font-family: var(--font-main), sans-serif;
+  font-size: 0.85rem;
+  color: black !important;
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15), 0 0 20px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   cursor: pointer;
 }
 
-.stat-row.has-info::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: clamp(8px, 0.65vw, 28px);
-  z-index: 3;
-  width: clamp(24px, 1.6vw, 64px);
-  height: clamp(24px, 1.6vw, 64px);
-  transform: translateY(-50%);
-  background: url("resources/info.svg") center / contain no-repeat;
-  transition: transform 0.15s ease;
+#topControls #seaMovementButton {
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0 !important;
 }
 
-.stat-row.has-info .stat-value {
-  padding-right: clamp(42px, 3.2vw, 128px);
+#languageSwitcher select {
+  width: auto;
+  padding: 0 2.25rem 0 14px;
+  line-height: 44px;
 }
 
-.stat-row.has-info:hover::after,
-.stat-row.has-info:focus-visible::after {
-  transform: translateY(-50%) scale(1.12);
+#topControls #seaMovementButton:hover,
+#languageSwitcher select:hover {
+  background-color: rgba(255, 255, 255, 0.85) !important;
 }
 
-.stat-info-primary {
-  font-size: clamp(1.15rem, 1.3vw, 3.2rem);
-  font-weight: 400;
-  margin-bottom: 4px;
+/* Inside the ship selector card: its own row above the name on narrow
+   screens, on the same line as the name (right-aligned) on wide ones */
+#languageSwitcher.in-selector {
+  grid-area: lang;
+  justify-self: end;
+  margin: 0;
 }
 
-.ship-desc img {
-  display: block;
-  width: 50%;
-  max-width: 579.5px;
-  height: auto;
-  margin: 20px auto;
-}
+@media (min-width: 1025px) {
+  #languageSwitcher.in-selector {
+    grid-area: name;
+    align-self: center;
+    z-index: 3;
 
-.ship-desc a {
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 768px) {
-  .ship-desc img {
-    width: 100%;
-    max-width: none;
   }
 }
 
-.stat-citation {
-  font-size: clamp(1rem, 1.05vw, 2.5rem);
-  color: #444;
-  line-height: 1.5;
-  font-style: italic;
-}
-
-.stat-info-primary+.stat-citation {
-  padding-top: 20px;
-}

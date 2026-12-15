@@ -1,0 +1,730 @@
+{
+  "annotations": {
+    "anchorage": {
+      "name": "Ankkurointi",
+      "environmentalImpact": "Vedenalainen melu, merenpohjan elinympäristön tuhoutuminen",
+      "humanImpact": "Vedenalaisen infrastruktuurin (esim. kaapelien) vaurioituminen"
+    },
+    "propulsionMomentum": {
+      "name": "Propulsiovoima",
+      "description": "Vuonna 2023 Kansainvälinen merenkulkujärjestö (IMO) nimesi luoteisen Välimeren erityisen herkäksi merialueeksi (PSSA), ja alueella otettiin käyttöön suojelutoimenpiteitä valaiden alustörmäysten vähentämiseksi (MEPC 380(80)).",
+      "environmentalImpact": "Alustörmäykset merinisäkkäisiin, karilleajot. Lisätietoja alustörmäyksistä <a target=\"_blank\" href=\"https://iwc.int/management-and-conservation/ship-strikes\">Kansainvälisen valaanpyyntikomission</a> sivuilla.",
+      "images": {
+        "nearMiss": {
+          "header": "Läheltä piti -tilanne valaan ja konttialuksen välillä. Kuva: CINMS/NOAA",
+          "description": "Läheltä piti -tilanne valaan ja konttialuksen välillä.",
+          "attribution": "CINMS/NOAA, [Kansainvälinen valaanpyyntikomissio](https://iwc.int/management-and-conservation/ship-strikes)"
+        },
+        "carriedWhale": {
+          "header": "Törmäyksen uhriksi joutunut valas voi kulkeutua huomaamatta kauas törmäyspaikalta.",
+          "description": "Törmäyksen uhriksi joutunut valas voi kulkeutua huomaamatta kauas törmäyspaikalta.",
+          "attribution": "CINMS/NOAA, [Kansainvälinen valaanpyyntikomissio](https://iwc.int/management-and-conservation/ship-strikes)"
+        },
+        "humpback": {
+          "header": "Törmäyksen kohteeksi joutunut ryhävalas. Kuva: NOAA",
+          "description": "Törmäyksen kohteeksi joutunut ryhävalas",
+          "attribution": "CINMS/NOAA, [Kansainvälinen valaanpyyntikomissio](https://iwc.int/management-and-conservation/ship-strikes)"
+        },
+        "yacht": {
+          "header": "Osallisena voi olla minkä tahansa tyyppinen alus ja mikä tahansa valaslaji. Kuva: Fabian Ritter, MEER e.V.",
+          "description": "Osallisena voi olla minkä tahansa tyyppinen alus ja mikä tahansa valaslaji",
+          "attribution": "CINMS/NOAA, [Kansainvälinen valaanpyyntikomissio](https://iwc.int/management-and-conservation/ship-strikes)"
+        }
+      },
+      "plotCaption": "Alustörmäykset (merinisäkkäisiin) valtamerittäin. Tiedot IWC:n vuoden 2022 analyysistä. https://iwc.int/management-and-conservation/ship-strikes",
+      "chart": {
+        "description": "Alustörmäykset (merinisäkkäisiin) valtamerittäin arvioluokittain",
+        "encoding": {
+          "y": {
+            "title": "Valtameri"
+          },
+          "x": {
+            "title": "Tapaukset"
+          },
+          "color": {
+            "title": "Arvio"
+          },
+          "tooltip": {
+            "ocean": {
+              "title": "Valtameri"
+            },
+            "assessment": {
+              "title": "Arvio"
+            },
+            "cases": {
+              "title": "Tapaukset"
+            }
+          }
+        },
+        "categories": {
+          "ocean": {
+            "atlantic": "Atlantin valtameri",
+            "pacific": "Tyynimeri",
+            "indian": "Intian valtameri",
+            "southern": "Eteläinen jäämeri",
+            "arctic": "Pohjoinen jäämeri"
+          },
+          "status": {
+            "definite": "Varma",
+            "probable": "Todennäköinen",
+            "possible": "Mahdollinen"
+          }
+        }
+      }
+    },
+    "biofouling": {
+      "name": "Biologinen likaantuminen",
+      "description": "<p> Kaikki meriympäristössä olevat rakenteet altistuvat biologiselle likaantumiselle, ja esimerkiksi aluksen runkoon, putkistoihin ja merivesikaivoihin kertyy herkästi biologista kasvustoa. Tavallisesti biologisen kasvuston muodostuminen alkaa mikrobikalvosta, jota seuraavat levämatot ja myöhemmin merirokot, madot ja simpukat, jotka puolestaan voivat toimia suojapaikkoina muille lajeille. </p> <p> Biologinen likaantuminen johtaa vieraslajien leviämiseen mutta myös suurempaan ilmastojalanjälkeen, sillä rungon lisääntynyt karheus lisää kitkaa ja siten polttoaineen kulutusta. </p> <p> Likaantumista torjutaan kiinnittymisenestomaaleilla (katso <a onclick=\"selectAnnotationByName('Antifouling')\">Kiinnittymisenesto</a>), painolastiveden käsittelyjärjestelmillä (katso <a onclick=\"selectAnnotationByName('Ballast water')\">Painolastivesi</a>) ja merivesikaivojen kiinnittymisenestoaineilla (katso <a onclick=\"selectAnnotationByName('Cooling water')\">Jäähdytysvesi</a>). </p>",
+      "environmentalImpact": "Vieraslajien leviäminen ja päästöjen kuten kasvihuonekaasujen, hiukkasten ja NOx-päästöjen lisääntyminen kasvaneen polttoainekulutuksen seurauksena. Polttoainekulutuksen kasvu johtuu biologisen likaantumisen aiheuttamasta lisääntyneestä vedenvastustuksesta ja kitkasta sekä heikentyneestä ohjattavuudesta. Lisääntyneet ilmapäästöt vaikuttavat sekä ilmanlaatuun että ilmaston lämpenemiseen.",
+      "humanImpact": "Lisääntyneet ilmapäästöt voivat heikentää ilmanlaatua ja lisätä hengitystiesairauksien ja muiden terveyshaittojen riskiä.",
+      "images": {
+        "tubewormPanel": {
+          "header": "Biologinen likaantuminen 1 - Australianputkimato",
+          "description": "Australianputkimato (Ficopomatus enigmaticus) on tunnettu vieraslaji, joka leviää pääasiassa laivojen runkojen mukana. Australianputkimato on levinnyt laajalti Etelä-Englannin rannikolle, Kaliforniaan ja Etelä-Amerikkaan. Kuvassa on ensimmäinen Ruotsissa (vuonna 2013 Malmössä) havaittu yksilö, CHANGE-projekti.",
+          "attribution": "Kuva: Magnus Dahlström"
+        },
+        "tubewormCloseup": {
+          "header": "Biologinen likaantuminen 2 - Australianputkimato",
+          "description": "Australianputkimato (Ficopomatus enigmaticus) on tunnettu vieraslaji, joka leviää pääasiassa laivojen runkojen mukana. Australianputkimato on levinnyt laajalti Etelä-Englannin rannikolle, Kaliforniaan ja Etelä-Amerikkaan. Kuvassa on ensimmäinen Ruotsissa (vuonna 2013 Malmössä) havaittu yksilö, CHANGE-projekti.",
+          "attribution": "Kuva: Magnus Dahlström"
+        },
+        "tubewormColony": {
+          "header": "Biologinen likaantuminen 3 - Australianputkimato",
+          "description": "Australianputkimato (Ficopomatus enigmaticus) on tunnettu vieraslaji, joka leviää pääasiassa laivojen runkojen mukana. Australianputkimato on levinnyt laajalti Etelä-Englannin rannikolle, Kaliforniaan ja Etelä-Amerikkaan. Kuvassa on ensimmäinen Ruotsissa (vuonna 2013 Malmössä) havaittu yksilö, CHANGE-projekti.",
+          "attribution": "Kuva: Magnus Dahlström"
+        }
+      }
+    },
+    "antifouling": {
+      "name": "Kiinnittymisenesto",
+      "description": "<p> Aluksen runkoon levitetään kiinnittymisenestopinnoitetta eliöiden kiinnittymisen ja kasvun estämiseksi (katso <a onclick=\"selectAnnotationByName('Biofouling')\">Biologinen likaantuminen</a>). Tällä tavalla vähennetään pinnan karheudesta johtuvaa polttoainekulutuksen lisääntymistä, turvataan ohjauskyky ja estetään vieraslajien leviäminen. Kiinnittymisenestopinnoitteet ovat usein biosidipohjaisia ja vapauttavat myrkyllisiä yhdisteitä (usein kuparia) meriympäristöön. Nykyään markkinoilla on myös biosidittomia vaihtoehtoja. </p> <p> Tehottoman kiinnittymiseneston seurauksena laivan runko peittyy ohuella limakerroksella, mikä voi lisätä polttoaineenkulutusta 30 % ja edistää vieraslajien leviämistä. Toisaalta biosideja sisältävien pinnoitteiden käyttö lisää kuparin ja muiden biosidien päätymistä mereen, mikä taas voi aiheuttaa myrkyllisiä vaikutuksia meriympäristössä. </p>",
+      "environmentalImpact": "Kemikaalien ja maalihiukkasten (mukaan lukien (mikro)muovit) vapautuminen kiinnittymisenestopinnoitteista voi vaikuttaa haitallisesti meriympäristöön. Aluksen rungon vedenalainen puhdistus voi myös johtaa eliöiden irtoamiseen (katso <a onclick=\"selectAnnotationByName('Biofouling')\">Biologinen likaantuminen</a>) ja edistää vieraslajien leviämistä.",
+      "humanImpact": "Kemikaalien biokertyminen ravintoketjussa voi vaikuttaa haitallisesti ihmisten terveyteen. Kiinnittymisenestopinnoitteiden käyttöön ja huoltoon liittyy työntekijöiden kemikaalialtistumisen riski.",
+      "images": {
+        "inertCoating": {
+          "header": "Reagoimaton (biosiditon) pinnoite",
+          "description": "Biologista likaantumista testipaneeleilla. Paneeli on maalattu reagoimattomalla (biosidittomalla) pinnoitteella. Upotettuna 250 päivää Tjärnössä, Skagerrakissa Ruotsin länsirannikolla. Suolapitoisuus 26 psu.",
+          "attribution": "D.R. Oliveira, M. Lagerström, L. Granhag, S. Werner, A.I. Larsson, E. Ytreberg, [A novel tool for cost and emission reduction related to ship underwater hull maintenance](http://dx.doi.org/10.1016/j.jclepro.2022.131882), J. Clean. Prod. 356 (2022), 131882."
+        },
+        "copperCoating": {
+          "header": "Biosidinen kuparipinnoite",
+          "description": "Biologista likaantumista testipaneeleilla. Paneeli on maalattu biosidisellä kuparipinnoitteella. Upotettuna 250 päivää Tjärnössä, Skagerrakissa Ruotsin länsirannikolla. Suolapitoisuus 26 psu.",
+          "attribution": "D.R. Oliveira, M. Lagerström, L. Granhag, S. Werner, A.I. Larsson, E. Ytreberg, [A novel tool for cost and emission reduction related to ship underwater hull maintenance](http://dx.doi.org/10.1016/j.jclepro.2022.131882), J. Clean. Prod. 356 (2022), 131882."
+        },
+        "siliconeCoating": {
+          "header": "Biosiditon silikonipinnoite",
+          "description": "Biologista likaantumista testipaneeleilla. Paneeli on maalattu biosidittomalla silikonipinnoitteella. Upotettuna 250 päivää Tjärnössä, Skagerrakissa Ruotsin länsirannikolla. Suolapitoisuus 26 psu.",
+          "attribution": "D.R. Oliveira, M. Lagerström, L. Granhag, S. Werner, A.I. Larsson, E. Ytreberg, [A novel tool for cost and emission reduction related to ship underwater hull maintenance](http://dx.doi.org/10.1016/j.jclepro.2022.131882), J. Clean. Prod. 356 (2022), 131882."
+        },
+        "hullmaster": {
+          "header": "HullMASTER",
+          "description": "Kuvassa HullMASTER-työkalu.",
+          "attribution": "D.R. Oliveira, M. Lagerström, L. Granhag, S. Werner, A.I. Larsson, E. Ytreberg, [A novel tool for cost and emission reduction related to ship underwater hull maintenance](http://dx.doi.org/10.1016/j.jclepro.2022.131882), J. Clean. Prod. 356 (2022), 131882."
+        }
+      }
+    },
+    "echo": {
+      "name": "Kaiku"
+    },
+    "ballastWater": {
+      "name": "Painolastivesi",
+      "description": "<p> Painolastivettä käytetään aluksissa varmistamaan aluksen vakaus ja optimaalinen asento. Painolastivettä pumpataan tankkeihin, kun laiva on purkanut lastinsa satamassa ja lähtee matkaan pienemmällä lastilla tai tyhjänä. Painolastivesi tyhjennetään vasta seuraavassa satamassa, josta laiva ottaa uutta lastia. Silloin kun alus lastaa tai purkaa lastia useissa eri satamissa, se saattaa ottaa painolastivettä jokaisesta satamasta. Tällöin sen painolastivesi voi koostua useiden eri satamien vesien sekoituksesta. </p> <p> Painolastiveden purkaminen on tunnistettu yhdeksi pääasialliseksi vieraslajien leviämisreitiksi. Tietyissä olosuhteissa nämä vieraslajit voivat olla hyvin haitallisia, ja aiheuttaa häiriöitä paikallisissa ekosysteemeissä. Vuodesta 2017 on ollut voimassa painolastivesiyleissopimus, joka edellyttää, että laivoihin on asennettava painolastiveden käsittelyjärjestelmä vieraslajien maailmanlaajuisen leviämisriskin pienentämiseksi. Yksi esimerkki vieraslajeista on rantataskuravut: euroopanrantataskurapu aiheuttaa ongelmia Aasiassa ja Amerikan länsirannikolla, kun taas aasiantaskurapu aiheuttaa ongelmia Euroopan vesillä. </p> <p> Viimeaikaiset maailmanlaajuiset vaatimukset painolastiveden käsittelystä voivat kuitenkin lisätä desinfioinnin yhteydessä muodostuvien usein halogenoitujen sivutuotteiden aiheuttamaa kuormitusta. </p>",
+      "images": {
+        "dischargeHotspots": {
+          "header": "EU:n merkittävimmät painolastiveden purkamisalueet vuonna 2018",
+          "description": "Painolastiveden purkaminen Euroopan merillä vuonna 2018. Pylvään korkeus osoittaa puretun painolastiveden määrää. Pylväät on laskettu 0,5×0,5 asteen ruudukolle. [Aineiston metatiedot](https://metadata.helcom.fi/geonetwork/srv/eng/catalog.search#/metadata/df0b81ff-824a-4550-8948-fb71221baacd)."
+        },
+        "shoreCrab": {
+          "header": "Aasiantaskurapunaaras (Hemigrapsus takanoi) ja sen vastakuoriutuneita toukkia dekantterilasissa. Kuva: Björn Källström. Julkaistu luvalla julkaisusta Granhag et al. 2026.",
+          "description": "Aasiantaskurapunaaras ja sen vastakuoriutuneita toukkia dekantterilasissa.",
+          "attribution": "Kuva: Björn Källström. Julkaistu luvalla julkaisusta [Granhag et al. 2026](https://www.naturvardsverket.se/4a1e5d/globalassets/media/publikationer-pdf/7200/978-91-620-7214-8.pdf)."
+        }
+      },
+      "references": "<p> Granhag, L., Källström, B., Fredriksson, S., Gren, I.-M., Brunnabend, S.-E. and Arneborg, L. (2026). <a target=\"_blank\" href=\"https://www.naturvardsverket.se/4a1e5d/globalassets/media/publikationer-pdf/7200/978-91-620-7214-8.pdf\">Handlingsplan för invasiva arter i akvatisk miljö</a>. Rapport 7412. 79 pp. ISBN: 978-91-620-7214-8. </p> <p> Bailey, S. A., Brown, L., Campbell, M. L., Canning-Clode, J., Carlton, J. T., Castro, N., Chainho, P., Chan, F. T., Creed, J. C., Curd, A., Darling, J., Fofonoff, P., Galil, B. S., Hewitt, C. L., Inglis, G. J., Keith, I., Mandrak, N. E., Marchini, A., McKenzie, C. H.,…Zhan, A. B. (2020). <a target=\"_blank\" href=\"https://doi.org/10.1111/ddi.13167\">Trends in the detection of aquatic non-indigenous species across global marine, estuarine and freshwater ecosystems: A 50-year perspective</a>. Diversity and Distributions, 26(12), 1780-1797. </p> <p> Bailey, S. A., Henein, C. M., Gorgula, S., Barton, D. P., Hayes, B., Abeysekara, S., Drake, L. A., Hernandez, M. R., MacIsaac, H. J., Merksamer, M., Omura, T., Outinen, O., Reavie, E. D., Riggio, M., Subramanian, M., Takahashi, N., Wang, Z., Lee, K., &amp; Shon, M. (2025). <a target=\"_blank\" href=\"https://doi.org/10.3391/mbi.2025.16.3.02\">Implementation of the Ballast Water Management Convention: taking stock of progress and remaining challenges</a>. Management of Biological Invasions, 16(3), 601-614. </p>"
+    },
+    "sewage": {
+      "name": "Jätevesi",
+      "description": "<p> Laivalla syntyvän jäteveden määrä riippuu aluksella olevien henkilöiden, sekä miehistön että matkustajien, määrästä. Suuria risteilyaluksia voi verrata pieniin kelluviin kaupunkeihin, joissa on usein omat jätevedenpuhdistamot. Siten ne pystyvät vastaamaan herkillä merialueilla, kuten Itämerellä, sovellettaviin päästörajoituksiin. Kotitalouksissa ja julkisissa rakennuksissa syntyvien jätevesien tavoin myös aluksilla syntyvä jätevesi sisältää orgaanista ainetta ja ravinteita, kuten typpeä ja fosforia, jotka edistävät rehevöitymistä. Voimakkaasti rehevöityneillä alueilla ylimääräiset ravinteet aiheuttavat runsaita leväkukintoja, ja myöhemmin hapettomien pohja-alueiden laajenemista suurten levämassojen hajotessa. Rehevöityminen ja hapettomat alueet voivat puolestaan heikentää esimerkiksi kaupallisesti tärkeiden kalojen lisääntymismahdollisuuksia (Moldanova et al. 2021). Ravinteiden lisäksi jätevedet voivat sisältää lääkejäämiä, jotka voivat vaikuttaa haitallisesti merieliöihin. Jätevesipäästöjä säädellään MARPOL-yleissopimuksen liitteen IV kautta. </p>",
+      "images": {
+        "discharges": {
+          "header": "Kuva julkaistu luvalla julkaisusta Jalkanen et al. 2021.",
+          "description": "Merenkulun jätevesipäästöt.",
+          "attribution": "Kuva julkaistu luvalla julkaisusta [Jalkanen et al. 2021](https://doi.org/10.5194/os-17-699-2021)."
+        }
+      },
+      "references": "<p> Jalkanen, J. P., Johansson, L., Wilewska-Bien, M., Granhag, L., Ytreberg, E., Eriksson, K. M., Yngsell, D., Hassellöv, I.-M., Magnusson, K., Raudsepp, U., Maljutenko, I., Winnes, H., &amp; Moldanova, J. (2021). <a target=\"_blank\" href=\"https://doi.org/10.5194/os-17-699-2021\">Modelling of discharges from Baltic Sea shipping</a>. <em>Ocean Science, 17</em>(3), 699-728. </p> <p> Moldanová, J., Hassellöv, I.-M., Matthias, V., Fridell, E., Jalkanen, J.-P., Ytreberg, E., Quante, M., Tröltzsch, J., Maljutenko, I., Raudsepp, U., &amp; Eriksson, K. M. (2021). <a target=\"_blank\" href=\"https://doi.org/10.1007/s13280-021-01597-9\">Framework for the environmental impact assessment of operational shipping</a>. <em>Ambio</em>. </p>"
+    },
+    "greyWater": {
+      "name": "Harmaavesi",
+      "description": "<p> Harmaaveden, eli pesulasta, keittiöstä, pesualtaista ja suihkuista peräisin olevan jäteveden määrä riippuu aluksella olevien henkilöiden määrästä. Harmaavettä syntyy yleensä suuria määriä päivittäin, mutta sen purkamista ei toistaiseksi säädellä. Harmaaveden näytteenotto laivoilla on haastavaa, ja eri aluksilla voi olla erilaisia ratkaisuja harmaaveden käsittelyyn. Harmaavedet voidaan esimerkiksi kerätä erillisinä jätevesivirtoina pesuloista, keittiöistä ja muista lähteistä, ne voidaan osittain sekoittaa käymäläjätevesiin, tai ne voidaan purkaa satamien jäteveden vastaanottolaitteistoihin. Yhä useammat raportit ovat myös osoittaneet harmaaveden olevan yksi meriympäristön mikromuovin lähteistä. </p>",
+      "images": {
+        "samples": {
+          "header": "Aluksen harmaavesinäytteitä laboratoriossa tehtävää kemiallista analyysiä varten. Kuva julkaistu luvalla julkaisusta Mujingni et al. 2024.",
+          "description": "Aluksen harmaavesinäytteitä laboratoriossa tehtävää kemiallista analyysiä varten.",
+          "attribution": "Kuva julkaistu luvalla julkaisusta [Mujingni et al. 2024](https://doi.org/10.1016/j.marpolbul.2024.116993)."
+        },
+        "sampling": {
+          "header": "Harmaaveden näytteenotto. Kuva julkaistu luvalla julkaisusta Mujingni et al. 2024.",
+          "description": "Harmaaveden näytteenotto.",
+          "attribution": "Kuva julkaistu luvalla julkaisusta [Mujingni et al. 2024](https://doi.org/10.1016/j.marpolbul.2024.116993)."
+        },
+        "microplastics": {
+          "header": "Kuva julkaistu luvalla julkaisusta Mujingni et al. 2026.",
+          "description": "Kuva julkaistu luvalla julkaisusta Mujingni et al. 2026.",
+          "attribution": "Kuva julkaistu luvalla julkaisusta [Mujingni et al. 2026](https://doi.org/10.1016/j.envpol.2026.127810)."
+        }
+      },
+      "references": "<p> Mujingni, J. T., Ytreberg, E., Hassellöv, I. M., Rathnamali, G. B. M., Hassellöv, M., &amp; Salo, K. (2024). <a target=\"_blank\" href=\"https://doi.org/10.1016/j.marpolbul.2024.116993\">Sampling strategy, quantification, characterization and hazard potential assessment of greywater from ships in the Baltic Sea</a>. <em>Marine Pollution Bulletin, 208</em>, 116993. </p> <p> Mujingni, J. T., Ytreberg, E., Hassellöv, I. M., Rathnamali, G. B. M., Hassellöv, M., &amp; Salo, K. (2026). <a target=\"_blank\" href=\"https://doi.org/10.1016/j.envpol.2026.127810\">Quantification of microplastics in ship-generated greywater and their contribution to Baltic marine pollution</a>. <em>Environmental Pollution, 395</em>, 127810. </p>"
+    },
+    "tankCleaning": {
+      "name": "Tankkien pesu",
+      "description": "<p> Tankkien pesuvesien päästöt meriympäristöön ovat peräisin kemikaalitankkereista, jotka pesevät tankkinsa välttääkseen eri lastien ristikontaminaation. Nykyinen nestemäisen irtolastin (lukuun ottamatta mineraaliöljyjä) sääntely sallii usein näiden lastijäämien purkamisen mereen. Yleisiä Itämerellä kuljetettavia aineita ovat muun muassa natriumhydroksidi, metanoli ja biopolttoaineet kuten rasvahappometyyliesterit ja mäntyöljy. </p>",
+      "environmentalImpact": "Tankkien pesuvesien ympäristövaikutusten arviointi on haastavaa. Tämä johtuu osittain aineiden suuresta vaihtelevuudesta, mutta ennen kaikkea siitä, että käytettävissä on vain niukasti tietoa siitä milloin, missä, mitä tuotteita ja kuinka suuria määriä mereen päästetään. On kuitenkin selvää, että näitä pesuvesiä päästetään säännöllisesti myös suojelualueille (Larsson et al., 2024). Lisäksi on viitteitä siitä, että joidenkin näiden nestemäisten irtolastien tankinpesujäämät voivat ylittää meriympäristölle turvallisina pidetyt tasot (Lunde Hermansson & Hassellöv, 2022).",
+      "images": {
+        "underwaterOutlet": {
+          "header": "Vedenalainen pesuveden purku. Kuva: Ruotsin rannikkovartiosto.",
+          "description": "Vedenalainen pesuveden purku"
+        },
+        "tankerCleaning": {
+          "header": "Mäntyöljytankkerin tankin pesu. Kuva: Ruotsin rannikkovartiosto.",
+          "description": "Mäntyöljytankkerin tankin pesu"
+        },
+        "tankCleaning": {
+          "header": "Mäntyöljytankin pesu. Kuva: Ruotsin rannikkovartiosto.",
+          "description": "Mäntyöljytankin pesu"
+        }
+      },
+      "references": "<p> Larsson, K., Carlson, U., &amp; Stålnacke, E. (2024). Recurrent discharges of non-petroleum substances from chemical tankers in Swedish marine Natura 2000 sites are against the aims of EU Directives. <em>Ambio</em>. <a target=\"_blank\" href=\"https://doi.org/10.1007/s13280-024-02103-7\">https://doi.org/10.1007/s13280-024-02103-7</a> </p> <p> Lunde Hermansson, A., &amp; Hassellöv, I.-M. (2022). <em>Tank cleaning and its impact on the marine environment. Report No. 2022:06. Swedish Institute for the Marine Environment</em>. <a target=\"_blank\" href=\"https://havsmiljoinstitutet.se/publikationer/rapportserie/2022/2022-6-tank-cleaning-and-its-impact-on-the-marine-environment\">https://havsmiljoinstitutet.se/publikationer/rapportserie/2022/2022-6-tank-cleaning-and-its-impact-on-the-marine-environment</a> </p>"
+    },
+    "coolingWater": {
+      "name": "Jäähdytysvesi",
+      "description": "<p> Useimmat alukset ovat riippuvaisia jäähdytysvedestä, koska aluksen koneisto tuottaa esimerkiksi moottoreissa, generaattoreissa ja kompressoreissa ylimääräistä lämpöä, josta on päästävä eroon. Jäähdytysaineena käytetään enimmäkseen merivettä, sillä sen lämpötila on suhteellisen alhainen ja sitä on jatkuvasti saatavilla. </p> <p>  Merivesikaivojen ja putkistojen biologisen kasvuston estämiseksi useimmat jäähdytysjärjestelmät on varustettu kiinnittymisenestojärjestelmällä, jotka yleensä vapauttavat kupari-ioneja elektrolyysin avulla. </p> <p> Kiinnittymisenestojärjestelmistä meriympäristöön vapautuvan kuparin määrästä on vain vähän tietoa. Viimeaikaiset tutkimustulokset viittaavat kuitenkin siihen, että riittävän tehon saavuttamiseksi annostusten on oltava 2-3 kertaluokkaa valmistajien suosituksia suurempia. Toimivaksi havaittujen annostusten on raportoitu olevan 156-1 740 μg L-1, kun taas valmistajien suositus on 2 μg L-1 <a target=\"_blank\" href=\"https://www.sciencedirect.com/science/article/abs/pii/S0025326X25002462\">[1]</a>. </p>"
+    },
+    "scrubberWater": {
+      "name": "Rikkipesurivesi",
+      "description": "<p> Aluksiin asennetaan rikkipesureita, jotta ne voivat jatkaa perinteisten rikkipitoisten polttoaineiden käyttöä ja silti noudattaa tiukentuneita pakokaasujen rikkidioksidipitoisuuksia (SOx) koskevia rajoituksia. Rikkipesurissa pakokaasun päälle suihkutetaan vettä, mikä vähentää pakokaasun rikkidioksidipitoisuuden sallitulle tasolle. Pesuriveden sitoessa rikkidioksidia muodostuu rikkihappoa ja vesi muuttuu erittäin happamaksi. Rikkidioksidin lisäksi pesurivesi sitoo itseensä myös muita epäpuhtauksia (esim. metalleja ja orgaanisia aineita), jotka päästetään suoraan meriympäristöön. </p> <p> Rikkipesurien käyttö tuokin meriympäristöön uuden päästölähteen, jonka sisältämät aineet ovat jo hyvin pieninä pitoisuuksina huomattavan haitallisia merieliöille. Rikkipesurin käyttö lisää myös polttoaineen kulutusta 2-3 %, jolloin ilmastojalanjälki on suurempi verrattuna alukseen, jossa rikkipesuria ei ole. </p>",
+      "environmentalImpact": "Rikkipesuriveden päästäminen mereen lisää metallien, polysyklisten aromaattisten hiilivetyjen (PAH-yhdisteet) ja alkyloitujen PAH-yhdisteiden kuormitusta meriympäristöön. Voimakkaan hapon (rikkihapon) lisääminen mereen voi myös vähentää merten puskurikapasiteettia (eli alkaliteettia), mikä taas voi vaikuttaa hiilen kiertokulkuun. Lisäksi kasvihuonekaasupäästöjen lisääntyminen edistää ilmaston lämpenemistä.",
+      "humanImpact": "Pakokaasujen rikkidioksidi- ja hiukkaspäästöjen vähentämisellä voi olla ihmisten terveyden kannalta myönteisiä vaikutuksia. Viimeaikaiset tutkimustulokset viittaavat kuitenkin siihen, että rikkipesurien käyttö saattaa lisätä kaikkein pienimpien hiukkasten määrää, ja juuri niiden arvioidaan aiheuttavan vakavimpia haittoja hengityselimistölle.",
+      "images": {
+        "scrubberSystem": {
+          "header": "Avoimen ja suljetun kierron rikkipesurijärjestelmä",
+          "description": "Kuvaus kahdesta erityyppisestä rikkipesurijärjestelmästä, avoimesta ja suljetusta kierrosta. Avoimen kierron järjestelmä (A) pumppaa merivettä jatkuvasti sisään ja johtaa sen takaisin mereen, kun taas suljetun kierron järjestelmässä (B) suurin osa vedestä kierrätetään uudelleen ja siihen lisätään emäksistä liuosta. Hybridijärjestelmät voivat toimia sekä avoimen että suljetun kierron tilassa, EMERGE-projekti",
+          "attribution": "Kuvitus: Anna Lunde Hermansson"
+        },
+        "seaUrchin": {
+          "header": "Merisiilin altistus",
+          "description": "Merisiilin (Psammechinus miliaris) toukissa havaittuja poikkeavuuksia 72 tunnin rikkipesurivesialtistuksen jälkeen. Jo alhaisimmatkin rikkipesurivesipitoisuudet heikensivät hedelmöityksen onnistumista ja häiritsivät toukkien kehitystä. Tämä vahvistaa käsitystä siitä, että rikkipesurivedellä voi olla haitallisia vaikutuksia merieliöiden koko elinkiertoon.",
+          "attribution": "Zapata-Restrepo,L., Williams,I., (2025) [Mytilus edulis and Psammechinus miliaris as bioindicators of ecotoxicological risk by maritime exhaust gas scrubber water](https://doi.org/10.1016/j.marenvres.2025.107157), Marine Environmental Research."
+        },
+        "mussel": {
+          "header": "Sinisimpukan altistus",
+          "description": "Sinisimpukan (Mytilus edulis) toukissa havaittuja poikkeavuuksia 72 tunnin rikkipesurivesi altistuksen jälkeen. Nuolet: vaipan liikakasvu. Nuolenkärki: saranan poikkeavuus. Jo alhaisimmatkin rikkipesurivesipitoisuudet heikensivät hedelmöityksen onnistumista ja häiritsivät toukkien kehitystä. Tämä vahvistaa käsitystä siitä, että rikkipesurivedellä voi olla haitallisia vaikutuksia merieliöiden koko elinkiertoon.",
+          "attribution": "Zapata-Restrepo,L., Williams,I., (2025) [Mytilus edulis and Psammechinus miliaris as bioindicators of ecotoxicological risk by maritime exhaust gas scrubber water](https://doi.org/10.1016/j.marenvres.2025.107157), Marine Environmental Research."
+        },
+        "vanadium": {
+          "header": "Arvioitu vanadiinikuormitus 2018",
+          "description": "Arvioitu vanadiinikuormitus Ruotsin talousvyöhykkeellä vuonna 2018. Avoimen kierron rikkipesuriveden purkaminen on merkittävä lähde. Vuonna 2018 Itämerellä oli vain 178 alusta, joissa oli rikkipesuri",
+          "attribution": "Ytreberg, E., Hansson, K., Lunde Hermansson, A., Parsmo, R., Lagerström, M., Jalkanen, J.P., Hassellöv, I.M., 2022. [Metal and PAH loads from ships and boats, relative other sources, in the Baltic Sea](https://doi.org/10.1016/j.marpolbul.2022.113904). Mar. Pollut. Bull. 182, 113904."
+        }
+      },
+      "plotCaption": "Kuvaaja esittää rikkipesureita asentaneiden tai niiden asentamisesta päättäneiden alusten määrän vuosina 2007-2028. Tiedot on kerätty lähteestä <a target=\"_blank\" href=\"https://afi.dnvgl.com/Statistics\">Alternative Fuels Insights - DNV</a> (Haettu toukokuussa 2025).",
+      "chart": {
+        "description": "Asennetut rikkipesurit DNV AFI",
+        "encoding": {
+          "x": {
+            "title": "Vuosi"
+          },
+          "y": {
+            "title": "Alusten määrä (Tiedot kerätty toukokuussa 2025)"
+          },
+          "tooltip": {
+            "numberOfShips": {
+              "title": "Alusten määrä"
+            },
+            "year": {
+              "title": "Vuosi"
+            }
+          }
+        }
+      }
+    },
+    "bilgeWater": {
+      "name": "Pilssivesi",
+      "description": "<p> Pilssivesi on veden, öljyisten nesteiden, voiteluaineiden ja rasvojen, puhdistuskemikaalien sekä muiden jätteiden seos, jota kertyy aluksen alimpaan osaan, pilssiin. Pilssiveden lähteitä aluksella ovat muun muassa moottorit, putkistot ja muut konehuoneen rakenteet. Pilssiveden päästäminen mereen on yleensä sallittua, kunhan öljypitoisuus on alennettu MARPOL-yleissopimuksen liitteen I vaatimusten mukaiselle tasolle. </p>"
+    },
+    "propellerShaftLubricants": {
+      "name": "Potkuriakselin voiteluaineet",
+      "description": "<p> Potkuriakseli yhdistää pääkoneen ja potkurin peräputken kautta. Peräputki kulkee aluksen rungon läpi ja siihen kuuluu laakerit, tiivisteet ja voitelujärjestelmä, joka voi vuotaa puutteellisen tiivistyksen ja/tai vaurion vuoksi. </p>"
+    },
+    "solidWasteFoodWaste": {
+      "name": "Kiinteä jäte (ruokajäte)"
+    },
+    "exhaustGas": {
+      "name": "Pakokaasu",
+      "description": "<p> Suurin osa nykypäivän kauppalaivastosta kulkee edelleen perinteisillä fossiilisilla polttoaineilla. Raskas polttoöljy (HFO), meriliikenteen kaasuöljy (MGO) sekä vähärikkiset hybridipolttoaineet kuten erittäin vähärikkiset polttoöljyt (VLSFO) ja ultravähärikkiset polttoöljyt (ULSFO) kattavat yli 99 % liikenteessä olevan laivaston polttoainemarkkinoista (katso alla oleva pylväskaavio, huomioi epälineaarinen asteikko). </p> <p> Näiden perinteisten polttoaineiden pakokaasut sisältävät kasvihuonekaasuja (esim. hiilidioksidia, dityppioksidia ja vesihöyryä), typen oksideja (NOx), rikin oksideja (SOx), haihtuvia orgaanisia yhdisteitä (VOC) ja hiukkasia (PM). Hiukkaspäästöt koostuvat noesta eli mustasta hiilestä (mukaan lukien haihtumattomat orgaaniset yhdisteet) ja tuhkasta, joka sisältää metalleja. </p> <p> Kauppalaivaston arvioidaan tuottavan lähes 3 % maailman hiilidioksidipäästöistä. Kasvihuonekaasupäästöjen lisäksi alusten pakokaasuilla on muitakin ympäristö- ja terveysvaikutuksia. Palamistuotteet voivat edistää ympäristön happamoitumista (CO2 ja SOx), lisätä hengityselinsairauksista johtuvia ennenaikaisia kuolemia (esim. hiukkaspäästöt) sekä levittää vaarallisia aineita kuten metalleja ja orgaanisia yhdisteitä niin lähialueille kuin kauemmaksikin. </p> <p> Ilmanlaatuun ja ihmisten terveyteen liittyvien haitallisten vaikutusten vähentämiseksi on ryhdytty toimeen. Näitä toimenpiteitä ovat vaihtoehtoisten polttoaineiden (esim. metanoli ja nesteytetty maakaasu (LNG)) käyttöönotto, typen oksidien vähentäminen selektiivisellä katalyyttisellä pelkistyksellä sekä rikin oksidien vähentäminen rikkipesureilla. Rikkipesurien käyttö on kuitenkin lisännyt meriympäristöön kohdistuvaa kuormitusta ja kasvattanut ilmastojalanjälkeä (katso <a onclick=\"selectAnnotationByName('Scrubber water')\">Rikkipesurivesi</a>). </p>",
+      "chart": {
+        "encoding": {
+          "x": {
+            "title": "Polttoaineen markkinaosuus (%)"
+          },
+          "y": {
+            "title": "Polttoainetyyppi"
+          },
+          "tooltip": {
+            "fuelType": {
+              "title": "Polttoainetyyppi"
+            },
+            "fuelMarketShare": {
+              "title": "Polttoaineen markkinaosuus (%)"
+            }
+          }
+        },
+        "categories": {
+          "fuel": {
+            "conventionalFuel": "Perinteinen polttoaine",
+            "lng": "LNG",
+            "lpg": "LPG",
+            "methanol": "Metanoli",
+            "hydrogen": "Vety",
+            "ammonia": "Ammoniakki"
+          }
+        }
+      },
+      "plotCaption": "Pylväskuvaaja esittää perinteisiä ja vaihtoehtoisia polttoaineita (LNG, LPG, metanoli, vety ja ammoniakki) käyttävän laivaston prosenttiosuudet. Tiedot on kerätty lähteestä <a target=\"_blank\" href=\"https://afi.dnvgl.com/Statistics\">Alternative Fuels Insights - DNV</a> (Haettu toukokuussa 2025)."
+    },
+    "illumination": {
+      "name": "Valaistus"
+    },
+    "wavesAndTurbulence": {
+      "name": "Aallot ja turbulenssi"
+    },
+    "powertrain": {
+      "name": "Käyttövoimajärjestelmä",
+      "description": "Polttoaineen polttaminen moottorissa tuottaa mekaanista energiaa, mutta samalla syntyy päästöjä. Polttokenno tuottaa sähköä eri polttoaineiden sähkökemiallisen reaktion kautta, ja sen päästöt ovat vähäisempiä. Akkusähkö käyttää varastoitua sähköenergiaa, joten se on käytössä päästötön, mutta sen energiakapasiteetti on rajallinen."
+    },
+    "fueltank": {
+      "name": "Polttoainetankki"
+    },
+    "underwaterRadiatedNoise": {
+      "name": "Vedenalainen melu",
+      "description": "<p> Vedenalaista melua pidetään eräänlaisena energiapäästönä. EMSA julkaisi vuonna 2022 yleiskatsauksen alusten aiheuttamasta vedenalaisesta melusta ja sen ympäristövaikutuksista <a target=\"_blank\" href=\"https://www.emsa.europa.eu/protecting-the-marine-environment/underwater-noise/download/6881/4503/23.html\">[1]</a>. </p> <p> “Vuonna 2014 Kansainvälinen merenkulkujärjestö (IMO) hyväksyi vapaaehtoiset ohjeet kauppa-alusten vedenalaisen melun vähentämiseksi <a target=\"_blank\" href=\"https://www.imo.org/en/MediaCentre/HotTopics/Pages/Noise.aspx\">[2]</a>. Ohjeet keskittyivät suunnitteluratkaisuihin, joilla voitaisiin vähentää melua tärkeimmistä vedenalaisen melun lähteistä, kuten potkurit, rungon muoto ja aluksen koneisto. Näiden ohjeiden pohjalta varustamo Maersk toteutti vuonna 2015 viiden suuren konttialuksensa modernisoinnin. Tulokset osoittivat, että potkurikavitaation vähentäminen alensi matalataajuisen vedenalaisen melun tasoa 6–8 dB ja paransi samalla polttoainetehokkuutta.” <a target=\"_blank\" href=\"https://www.science.org/doi/10.1126/science.aba4658\">[3]</a> </p> <p> EU on tehnyt aloitteen vedenalaisen melun sääntelemisestä <a target=\"_blank\" href=\"https://environment.ec.europa.eu/news/zero-pollution-and-biodiversity-first-ever-eu-wide-limits-underwater-noise-2022-11-29_en\">[4]</a>. Tämä on tärkeä askel, mutta vedenalaisen melun seuranta ja valvonta on yhä haastavaa. </p>"
+    },
+    "containerLoss": {
+      "name": "Konttien putoaminen",
+      "description": "<p> Kovassa merenkäynnissä kontteja voi pudota yli laidan ja vajota merenpohjaan. Arviot mereen vuosittain kadonneiden konttien määrästä vaihtelevat huomattavasti, mutta Maailman merenkulkuneuvosto (WSC) on arvioinut, että vuosina 2008–2021 mereen katosi keskimäärin 1 629 konttia vuodessa. Nämä katoamiset eivät kuitenkaan todellisuudessa jakautuneet tasaisesti. Konttien takaisinsaantiaste on hyvin alhainen ja Surfrider Foundation Europen mukaan vuosien 1994 ja 2019 välillä mereen joutuneista konteista saatiin takaisin vain 2,6 %. </p> <p> Yksi tunnetuimmista konttimenetyksistä tapahtui vuonna 1992, kun 28 000 kumiankkaa sisältävä kontti katosi pohjoisella Tyynellämerellä. Myöhemmin näitä kumiankkoja on hyödynnetty merivirtausten kulkeutumisen seurannassa, ja niiden avulla tutkijat ovat saaneet tietoa maailmanlaajuisista virtausreiteistä. </p> <p> Kanadan kalastus- ja meriasioista vastaava viranomainen (Fisheries and Oceans Canada) on ottanut käyttöön systemaattisen lähestymistavan merenpohjaan vajonneiden konttien kartoittamiseen ja tarkastamiseen. Lisäksi valtamerten mallinnusmenetelmien avulla voidaan ennustaa, mihin konttien sisältämät roskat, kelluva aines ja kemialliset aineet meriympäristössä leviävät ja ajan kuluessa lopulta päätyvät. </p>",
+      "images": {
+        "driftingContainers": {
+          "header": "Kuva 2. Esimerkkejä ajelehtivista merikonteista. (A,B) Esimerkkejä yhteen kasautuneista ja ajelehtivista konttirykelmistä. (C) Yksittäinen osittain uponnut ajelehtiva kontti (lähde: U.S. Coast Guard). Kuva julkaistu luvalla julkaisusta McNabb et al. 2025.",
+          "description": "Esimerkkejä ajelehtivista merikonteista: ajelehtivia konttirykelmiä ja yksittäinen osittain uponnut ajelehtiva kontti.",
+          "attribution": "U.S. Coast Guard. Kuva julkaistu luvalla julkaisusta [McNabb et al. 2025](https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs97-18/Fs97-18-408-eng.pdf)."
+        },
+        "sunkenContainers": {
+          "header": "Kuva 4. Kauko-ohjattavan vedenalaisen laitteen ottamaa kuvamateriaalia vuoden 2021 M/V Zim Kingston -onnettomuudessa vaurioituneista ja uponneista konteista (lähde: DFO). Kuva julkaistu luvalla julkaisusta McNabb et al. 2025.",
+          "description": "Kauko-ohjattavan vedenalaisen laitteen ottamaa kuvamateriaalia vuoden 2021 M/V Zim Kingston -onnettomuudessa vaurioituneista ja uponneista konteista.",
+          "attribution": "DFO. Kuva julkaistu luvalla julkaisusta [McNabb et al. 2025](https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs97-18/Fs97-18-408-eng.pdf)."
+        }
+      },
+      "references": "<p> McNabb, B.J., Blanken, H.C., Herborg, L.-M., Gillespie, K., Murray, C.C., Bigg, M., and Dunham, A. 2025. <a target=\"_blank\" href=\"https://publications.gc.ca/collections/collection_2026/mpo-dfo/fs97-18/Fs97-18-408-eng.pdf\">Current Status of Modelling Trajectories of Lost Shipping Containers in the Oceans</a>. Can. Tech. Rep. Hydrogr. Ocean Sci. 408: vi + 68 p. </p> <p> Clyde, G., Gartner, H., Herborg, L.-M., Bigg, M., Barrett, P., Stanley, C., Detering, J., Norgard, T., Du Preez, C. 2025. <a target=\"_blank\" href=\"https://doi.org/10.60825/wxw5-d071\">NorthEast Pacific Deep-sea Exploration Project (NEPDEP) Expedition Report (PAC2023-034): Cold Seeps and the MV Zim Kingston Shipping Incident</a>. Can. Tech. Rep. Fish. Aquat. Sci. 3660: x + 121 p. </p> <p> Saliba, M., Frantzi, S., &amp; van Beukering, P. (2022). <a target=\"_blank\" href=\"https://doi.org/10.1016/j.marpolbul.2022.113939\">Shipping spills and plastic pollution: A review of maritime governance in the North Sea</a>. Marine Pollution Bulletin, 181, 113939. </p> <p> World Shipping Council (2022). <a target=\"_blank\" href=\"https://www.worldshipping.org/s/Containers_Lost_at_Sea_2022.pdf\">Containers lost at sea – 2022 update</a>. </p> <p> Hohn, D. 2012. <em>Moby-Duck: The True Story of 28,800 Bath Toys Lost at Sea &amp; of the Beachcombers, Oceanographers, Environmentalists &amp; Fools Including the Author Who Went in Search of Them</em>. 416 pp. ISBN: 978-0143120506. </p>"
+    }
+  },
+  "hazards": {
+    "healthHazard": "Terveysvaara",
+    "harmful": "Haitallinen",
+    "harmfulToTheEnvironment": "Ympäristölle haitallinen",
+    "corrosive": "Syövyttävä"
+  },
+  "ships": {
+    "container": {
+      "displayName": "Konttialus",
+      "shipDensityDataName": "Rahti",
+      "description": "Konttialukset kuljettavat erilaisia tavaroita ympäri maailmaa. Vuonna 2026 Kansainväliseen merenkulkujärjestöön (IMO) oli rekisteröity 6 767 konttialusta.",
+      "descriptionSource": "<div class=\"stat-citation\">IMO-rekisterianalytiikka: Marine Benchmark, lähdetieto: S&P Global</div>",
+      "stats": {
+        "length": {
+          "value": "190 m",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018"
+        },
+        "width": {
+          "value": "32 m",
+          "labelInfo": "Gaythwaite, John W.. (2016). Design of Marine Facilities - Engineering for Port and Harbor Structures (3rd Edition). American Society of Civil Engineers (ASCE). Haettu osoitteesta https://app.knovel.com/hotlink/toc/id:kpDMFEPHS4/design-marine-facilities/design-marine-facilities",
+          "valueInfo": "Useimmilla kauppa-aluksilla pituus-leveyssuhde (L/B) on välillä 5,5–7,0. Konttialuksilla oletetaan suhteen olevan 6, jolloin leveydeksi saadaan 32 m."
+        },
+        "tonnage": {
+          "value": "36 100 GT",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018"
+        },
+        "crew": {
+          "labelInfo": "INSIGHTS INTO SEAFARER TRAINING AND SKILLS NEEDED TO SUPPORT A DECARBONIZED SHIPPING INDUSTRY, DNV, 2022 https://www.ics-shipping.org/wp-content/uploads/2022/11/LINK-2-document-DNV-Report-Insights-into-Seafarer-Training-and-Skills-for-Decarbonized-Shipping-Nov-2022.pdf"
+        },
+        "passenger": {
+          "value": "Ei saatavilla",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018 (Huomaa, että raportissa viitattu alkuperäinen lähde on useita vuosia vanhempi)"
+        },
+        "speed": {
+          "value": "25 solmua",
+          "labelInfo": "Regulated Slow Steaming in Maritime Transport An Assessment of Options, Costs and Benefits, CE Delft, 2012 https://theicct.org/wp-content/uploads/2021/06/CEDelft_slow_steaming_2012.pdf (Huom: alkuperäinen lähde vuodelta 2009)"
+        },
+        "fuel": {
+          "value": "Ei saatavilla"
+        },
+        "propellers": {
+          "labelInfo": "Basic principles of ship propulsion, MAN energy solutions https://www.man-es.com/docs/default-source/document-sync/basic-principles-of-ship-propulsion-eng.pdf"
+        },
+        "propellerSize": {
+          "value": "Ei saatavilla"
+        }
+      }
+    },
+    "cruise": {
+      "displayName": "Risteilyalus",
+      "shipDensityDataName": "Matkustaja",
+      "description": "Risteilyaluksia voi verrata pieniin kelluviin kaupunkeihin, jotka kuljettavat jopa tuhansia matkustajia. Vuonna 2026 Kansainväliseen merenkulkujärjestöön (IMO) oli rekisteröity 1 137 risteilyalusta.",
+	"descriptionSource": "<div class=\"stat-citation\">IMO-rekisterianalytiikka: Marine Benchmark, lähdetieto: S&P Global</div>",
+	"stats": {
+         "length": {
+          "value": "110 m",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018"
+         },
+         "width": {
+          "value": "40 m",
+          "labelInfo": "Gianni, M., Pietra, A., Coraddu, A., & Taccani, R. (2022). Impact of SOFC Power Generation Plant on Carbon Intensity Index (CII) Calculation for Cruise Ships. https://doi.org/10.3390/jmse10101478",
+          "valueInfo": "Artikkelissa mallinnetaan vertailualus, ja tässä aluksella oletetaan olevan sama leveys. Huomaa, että artikkelissa oletettiin aluksen olevan kuitenkin huomattavasti pidempi (350 m). Koska pituudelle ja leveydelle on käytetty kahta eri lähdettä, niiden välinen suhde ei välttämättä ole täysin paikkansapitävä."
+        },
+        "tonnage": {
+          "value": "17 300 GT",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018"
+        },
+        "crew": {
+          "labelInfo": "INSIGHTS INTO SEAFARER TRAINING AND SKILLS NEEDED TO SUPPORT A DECARBONIZED SHIPPING INDUSTRY, DNV, 2022 https://www.ics-shipping.org/wp-content/uploads/2022/11/LINK-2-document-DNV-Report-Insights-into-Seafarer-Training-and-Skills-for-Decarbonized-Shipping-Nov-2022.pdf"
+        },
+        "passenger": {
+          "labelInfo": "HELCOM-merenkulun arviointi 2018 (Huomaa, että raportissa viitattu alkuperäinen lähde on useita vuosia vanhempi)",
+          "valueInfo": "Vuonna 2014 risteilyalusten mediaanikapasiteetti oli noin 1900 henkilöä sisältäen henkilökunnan ja matkustajat"
+        },
+        "speed": {
+          "value": "22 solmua",
+          "labelInfo": "Gianni, M., Pietra, A., Coraddu, A., & Taccani, R. (2022). Impact of SOFC Power Generation Plant on Carbon Intensity Index (CII) Calculation for Cruise Ships. https://doi.org/10.3390/jmse10101478 Artikkelissa kirjoittajien malli"
+        },
+        "fuel": {
+          "value": "Ei saatavilla"
+        },
+        "propellers": {
+          "labelInfo": "Basic principles of ship propulsion, MAN energy solutions https://www.man-es.com/docs/default-source/document-sync/basic-principles-of-ship-propulsion-eng.pdf"
+        },
+        "propellerSize": {
+          "value": "Ei saatavilla"
+        }
+      }
+    },
+    "tanker": {
+      "displayName": "Kemikaalitankkeri",
+      "shipDensityDataName": "Tankkeri",
+      "description": "Kemikaalitankkerit kuljettavat nestemäisiä aineita, kemiantuotteita ja biopolttoaineita. Vuonna 2026 Kansainväliseen merenkulkujärjestöön (IMO) oli rekisteröity 7 687 alusta kemikaali- tai tuote-/kemikaalitankkereiksi.",
+      "descriptionSource": "<div class=\"stat-citation\">IMO-rekisterianalytiikka: Marine Benchmark, lähdetieto: S&P Global</div>",
+      "stats": {
+        "length": {
+          "value": "164 m",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018"
+        },
+        "width": {
+          "value": "27 m",
+          "labelInfo": "Gaythwaite, John W.. (2016). Design of Marine Facilities - Engineering for Port and Harbor Structures (3rd Edition). American Society of Civil Engineers (ASCE). Haettu osoitteesta https://app.knovel.com/hotlink/toc/id:kpDMFEPHS4/design-marine-facilities/design-marine-facilities",
+          "valueInfo": "Tankkereiden mittasuhteet vaihtelevat huomattavasti, mutta suurimmilla aluksilla pituuden ja leveyden suhde on tyypillisesti 5,5-6,5. Oletetaan pituus-leveyssuhteeksi 6, jolloin leveys on 27 m."
+        },
+        "tonnage": {
+          "value": "25 500 GT",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018"
+        },
+        "crew": {
+          "labelInfo": "INSIGHTS INTO SEAFARER TRAINING AND SKILLS NEEDED TO SUPPORT A DECARBONIZED SHIPPING INDUSTRY, DNV, 2022 https://www.ics-shipping.org/wp-content/uploads/2022/11/LINK-2-document-DNV-Report-Insights-into-Seafarer-Training-and-Skills-for-Decarbonized-Shipping-Nov-2022.pdf"
+        },
+        "passenger": {
+          "value": "Ei saatavilla",
+          "labelInfo": "HELCOM-merenkulun arviointi 2018 (Huomaa, että raportissa viitattu alkuperäinen lähde on useita vuosia vanhempi)"
+        },
+        "speed": {
+          "value": "14 solmua",
+          "labelInfo": "Regulated Slow Steaming in Maritime Transport An Assessment of Options, Costs and Benefits, CE Delft, 2012 https://theicct.org/wp-content/uploads/2021/06/CEDelft_slow_steaming_2012.pdf (Huomaa, että alkuperäinen lähde on vuodelta 2009)"
+        },
+        "fuel": {
+          "value": "Ei saatavilla"
+        },
+        "propellers": {
+          "labelInfo": "Basic principles of ship propulsion, MAN energy solutions https://www.man-es.com/docs/default-source/document-sync/basic-principles-of-ship-propulsion-eng.pdf"
+        },
+        "propellerSize": {
+          "value": "Ei saatavilla"
+        }
+      },
+      "statInfoLabel": {
+        "crew": "Miehistön määrä päällystö mukaan lukien"
+      }
+    }
+  },
+  "stats": {
+    "length": "Pituus",
+    "width": "Leveys",
+    "tonnage": "Vetoisuus",
+    "crew": "Miehistö",
+    "passenger": "Matkustajat",
+    "speed": "Nopeus",
+    "fuel": "Polttoaine",
+    "propellers": "Potkurit",
+    "propellerSize": "Potkurin koko"
+  },
+  "sdg": {
+    "goal1": "SDG 1: Ei köyhyyttä",
+    "goal2": "SDG 2: Ei nälkää",
+    "goal3": "SDG 3: Terveyttä ja hyvinvointia",
+    "goal4": "SDG 4: Hyvä koulutus",
+    "goal5": "SDG 5: Sukupuolten tasa-arvo",
+    "goal6": "SDG 6: Puhdas vesi ja sanitaatio",
+    "goal7": "SDG 7: Edullista ja puhdasta energiaa",
+    "goal8": "SDG 8: Ihmisarvoista työtä ja talouskasvua",
+    "goal9": "SDG 9: Kestävää teollisuutta, innovaatioita ja infrastruktuureja",
+    "goal10": "SDG 10: Eriarvoisuuden vähentäminen",
+    "goal11": "SDG 11: Kestävät kaupungit ja yhteisöt",
+    "goal12": "SDG 12: Vastuullista kuluttamista",
+    "goal13": "SDG 13: Ilmastotekoja",
+    "goal14": "SDG 14: Vedenalainen elämä",
+    "goal15": "SDG 15: Maanpäällinen elämä",
+    "goal16": "SDG 16: Rauha, oikeudenmukaisuus ja hyvä hallinto",
+    "goal17": "SDG 17: Yhteistyö ja kumppanuus"
+  },
+  "selector": {
+    "noDescription": "Kuvausta ei ole saatavilla",
+    "mapDescription": "Kartta näyttää valitun alustyypin ajankäytön jakautumisen merialueella vuonna 2025.",
+    "loadError": "Valittua alusta ei voitu ladata.",
+    "initializationError": "Alusvalitsimen lataaminen epäonnistui.",
+    "mapInformation": "Kartan tiedot",
+    "shipInformation": "Aluksen tiedot",
+    "showShip": "Näytä alus",
+    "showMap": "Näytä kartta",
+    "moreInfo": "Lisätietoja: {statLabel}",
+    "unknownValue": "—",
+    "previousShip": "Edellinen alus",
+    "nextShip": "Seuraava alus",
+    "shipStats": "Aluksen tilastot"
+  },
+  "controls": {
+    "pauseSeaMovement": "Pysäytä aallokko",
+    "resumeSeaMovement": "Käynnistä aallokko",
+    "loading": "Ladataan...",
+    "enter": "Siirry",
+    "seaMovement": "Merenkäynti",
+    "changeShip": "↩︎ Vaihda alusta",
+    "close": "Sulje"
+  },
+  "annotationSections": {
+    "sdgsAtRisk": "Uhattuna olevat kestävän kehityksen tavoitteet",
+    "environmentalImpact": "Ympäristövaikutukset",
+    "humanImpact": "Ihmisiin kohdistuvat vaikutukset",
+    "images": "Kuvat",
+    "references": "Lähteet"
+  },
+  "map": {
+    "seaMap": "Merikartta",
+    "marineAreas": "HELCOM-merialueet",
+    "intensity": "Intensiteetti",
+    "credits": {
+      "openStreetMap": "&copy; <a href=\"http://www.openstreetmap.org/copyright\">OpenStreetMap</a>",
+      "openSeaMap": "&copy; <a href=\"http://www.openseamap.org\">OpenSeaMap</a> -avustajat",
+      "eea": "&copy; <a href=\"https://sdi.eea.europa.eu/catalogue/srv/eng/catalog.search#/metadata/5a8c5848-e131-4196-a14d-85197f284033\">EEA</a>",
+      "dischargeData": "&copy; Jalkanen et al <a href=\"https://zenodo.org/records/4063643\">10.5281/zenodo.4063643</a>."
+    },
+    "durationMinutes": "{count} minuuttia",
+    "shipDuration": "{shipType}: {duration}",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "layers": "Tasot",
+    "libraryName": "Leaflet",
+    "libraryDescription": "JavaScript-kirjasto interaktiivisille kartoille",
+    "layer": {
+      "AFP_CuO": "AFP_CuO",
+      "AFP_CuPyr": "AFP_CuPyr",
+      "AFP_DCOIT": "AFP_DCOIT",
+      "AFP_Zineb": "AFP_Zineb",
+      "AFP_ZnO": "AFP_ZnO",
+      "AFP_ZnPyr": "AFP_ZnPyr",
+      "BILGE_W": "BILGE_W",
+      "BalW": "BalW",
+      "GREY_W": "GREY_W",
+      "N_foodWaste": "N_foodWaste",
+      "N_sewage": "N_sewage",
+      "SCRUB_W_CLOSED": "SCRUB_W_CLOSED",
+      "SCRUB_W_OPEN": "SCRUB_W_OPEN",
+      "SEWAGE": "SEWAGE",
+      "STERN_TUBE": "STERN_TUBE"
+    }
+  },
+  "charts": {
+    "actions": {
+      "viewActions": "Näytä toiminnot napsauttamalla",
+      "viewCompiled": "Näytä käännetty Vega",
+      "openEditor": "Avaa Vega Editorissa",
+      "savePng": "Tallenna PNG-muodossa",
+      "viewSource": "Näytä lähdekoodi",
+      "saveSvg": "Tallenna SVG-muodossa",
+      "vegaLiteSourceTitle": "Vega-Lite JSON -lähdekoodi",
+      "vegaSourceTitle": "Vega JSON -lähdekoodi"
+    }
+  },
+  "manifest": {
+    "name": "Ship Ahoy!",
+    "description": "Siirrytään pois rajallisesta näkyvyydestä, jotta merenkulun ympäristöpaineet ja -vaikutukset saadaan näkyviin."
+  },
+  "app": {
+    "name": "Ship Ahoy!",
+    "tagline": "Siirrytään pois rajallisesta näkyvyydestä, jotta merenkulun ympäristöpaineet ja -vaikutukset saadaan näkyviin.",
+    "contact": "Sivusto on vielä kehitysvaiheessa! Jos sinulla on kysyttävää tai haluat tulla mukaan kehitystyöhön, ota yhteyttä: Ida-Maja Hassellöv <br>(<a href=\"mailto:ida-maja@chalmers.se\">ida-maja@chalmers.se</a>)."
+  },
+  "acknowledgements": {
+    "button": "Kiitokset",
+    "heading": "<strong>Kiitokset</strong>",
+    "thanks": "Kiitos kaikille projektiin sisältöä tuottaneille!",
+    "contributors": "Erityiskiitokset: Anna Lunde Hermansson, Dr Jessica Redfern, Dr Erik Ytreberg, Dr Fayas Kanchiralla, Dr Cathryn Clarke Murray, Prof Rickard Bensow, Dr Jenette Mujingni, Dr Kent Salo, Dr Jonas Sjöblom, Dr Selma Brynolf",
+    "project": "Tämä sovellus kehitettiin osana <a target=\"_blank\" href=\"https://infravis.se/\">InfraVis</a>-visualisointitukiprojektia. <a target=\"_blank\" href=\"https://github.com/Akodiat/shipAhoy/\">Lähdekoodi</a>",
+    "translation": "Suomenkielinen versio: käännös tuotettiin osana WATERWAYS-hanketta, jota rahoittaa Strategisen tutkimuksen neuvosto (STN).",
+    "dischargeData": "Vesipäästötiedot &copy; Jalkanen et al: <a target=\"_blank\" href=\"https://zenodo.org/records/4063643\">10.5281/zenodo.4063643</a>.",
+    "mapData": "Karttatiedot &copy; <a target=\"_blank\" href=\"http://www.openstreetmap.org/copyright\">OpenStreetMapin</a> ja <a target=\"_blank\" href=\"http://www.openseamap.org\">OpenSeaMapin</a> tekijät. Merialueet &copy; <a target=\"_blank\" href=\"https://sdi.eea.europa.eu/catalogue/srv/eng/catalog.search#/metadata/5a8c5848-e131-4196-a14d-85197f284033\">EEA</a>."
+  },
+  "imageText": {
+    "sewage": {
+      "basinsOfTotal": "Merialtaat [% kokonaismäärästä]",
+      "inl": "INL",
+      "rig": "RIG",
+      "bot": "BOT",
+      "kat": "KAT",
+      "fin": "FIN",
+      "bal": "BAL",
+      "monthlyOfTotal": "Kuukausittain [% kokonaismäärästä]",
+      "jan": "Tammi",
+      "feb": "Helmi",
+      "mar": "Maalis",
+      "apr": "Huhti",
+      "may": "Touko",
+      "jun": "Kesä",
+      "jul": "Heinä",
+      "aug": "Elo",
+      "sep": "Syys",
+      "oct": "Loka",
+      "nov": "Marras",
+      "dec": "Joulu",
+      "ropax": "RoPax",
+      "vehicleCarriers": "Ajoneuvonkuljetusalukset",
+      "cargoShips": "Rahtialukset",
+      "containerShips": "Konttialukset",
+      "tankers": "Tankkerit",
+      "cruisers": "Risteilijät",
+      "other": "Muut",
+      "sweden": "Ruotsi",
+      "finland": "Suomi",
+      "bahamas": "Bahama",
+      "estonia": "Viro",
+      "denmark": "Tanska",
+      "malta": "Malta",
+      "lithuania": "Liettua",
+      "germany": "Saksa",
+      "latvia": "Latvia",
+      "unitedKingdom": "Iso-Britannia",
+      "italy": "Italia",
+      "norway": "Norja",
+      "netherlands": "Alankomaat",
+      "sewageNitrogenReleaseKg": "Jätevesien typpikuormitus [kg]"
+    },
+    "ytreberg2022Vanadin": {
+      "vTonnesYear": "V (tonnia/vuosi)",
+      "rivers": "Joet",
+      "atmosphericDeposition": "Ilmakehän laskeuma",
+      "directPointSources": "Suorat pistelähteet",
+      "shipsLeisureBoats": "Laivat ja huviveneet",
+      "swedishEezOnly": "*Vain Ruotsin talousvyöhyke",
+      "ships": "Laivat",
+      "leisureBoats": "Huviveneet",
+      "openLoop": "avoin kierto",
+      "closedLoop": "suljettu kierto",
+      "scrubberWater": "Rikkipesurivesi",
+      "bilgeWater": "Pilssivesi",
+      "greyWater": "Harmaavesi",
+      "sewage": "Jätevesi",
+      "antifoulingPaint": "Kiinnittymisenestomaali",
+      "nA": "ei saatavilla"
+    },
+    "antifoulingHullmaster": {
+      "hullmasterDecisionSupportToolForShipping": "HullMASTER - PÄÄTÖKSENTEKOTYÖKALU MERENKULKUUN",
+      "hullMaintenanceStrategiesForEmissionReduction": "Rungon huoltostrategiat päästöjen vähentämiseksi",
+      "toolInput": "Työkalun syöte",
+      "modelsCalculations": "Mallit ja laskelmat",
+      "toolOutput": "Työkalun tulokset",
+      "shipType": "ALUSTYYPPI",
+      "route": "REITTI",
+      "antifoulingSystem": "KIINNITTYMISENESTOJÄRJESTELMÄ",
+      "dryDocking": "KUIVATELAKOINTI",
+      "hullCleaning": "RUNGON PUHDISTUS",
+      "foulingGrowthModel": "ELIÖKIINNITTYMISEN KASVUMALLI",
+      "foulingRating": "Biologisen likaantumisen luokitus",
+      "idleTime": "Seisonta-aika",
+      "coatingRoughness": "+ pinnoitteen karheus",
+      "penaltyPrediction": "LISÄKULUTUKSEN ENNUSTE",
+      "biocideModel": "BIOSIDIMALLI",
+      "releaseRate": "Vapautumisnopeus",
+      "inWaterHullCleaning": "Rungon vedenalainen puhdistus",
+      "dryDockingTimeline": "Kuivatelakointi",
+      "time": "Aika",
+      "costComparisonToBauScenarioForIncreasedSustainability": "KUSTANNUSVERTAILU PERUSSKENAARIOON (BAU) KESTÄVYYDEN LISÄÄMISEKSI",
+      "operatorCosts": "Operaattorin kustannukset",
+      "socioEnvironmentalCosts": "Yhteiskunnalliset ja ympäristökustannukset",
+      "marineEcotoxicity": "Meren ekotoksisuus",
+      "expense": "Kulu",
+      "saving": "Säästö",
+      "climateChange": "Ilmastonmuutos",
+      "humanHealth": "Ihmisten terveys",
+      "marineEutrophication": "Merten rehevöityminen",
+      "bau": "BAU"
+    },
+    "scrubberSystem": {
+      "a": "A.",
+      "b": "B.",
+      "inletWater": "SISÄÄNTULOVESI",
+      "dischargeWater": "POISTOVESI",
+      "processTank": "PROSESSISÄILIÖ",
+      "bleedOff": "OHIVIRTAUS",
+      "sludge": "LIETE",
+      "alkaliTank": "ALKALISÄILIÖ",
+      "heatExchange": "LÄMMÖNVAIHDIN",
+      "coolingWater": "JÄÄHDYTYSVESI"
+    },
+    "scrubberSeaurchinExposed": {
+      "normalLarvae": "Normaalit toukat",
+      "additionalCrossbarredBodyRod": "Ylimääräinen poikkihaaroittunut vartalosauva",
+      "partsOfBodyRodMissingOrShorterArms": "Vartalosauvan osia puuttuu tai ulokkeet ovat lyhyemmät",
+      "apicallyCrossedBodyRod": "Kärjestä ristissä oleva vartalosauva"
+    },
+    "scrubberMusselExposure": {
+      "control": "Kontrolli",
+      "exposedToScrubberWater": "Altistettu rikkipesurivedelle"
+    },
+    "penselkrabba": {
+      "caption": "Kuva 9. Aasiantaskurapunaaras (Hemigrapsus takanoi) ja sen vastakuoriutuneita toukkia dekantterilasissa kokeen aikana. (Kuva: Björn Källström)"
+    },
+    "sdg": {
+      "goal1": "Ei köyhyyttä",
+      "goal2": "Ei nälkää",
+      "goal3": "Terveyttä ja hyvinvointia",
+      "goal4": "Hyvä koulutus",
+      "goal5": "Sukupuolten tasa-arvo",
+      "goal6": "Puhdas vesi ja sanitaatio",
+      "goal7": "Edullista ja puhdasta energiaa",
+      "goal8": "Ihmisarvoista työtä ja talouskasvua",
+      "goal9": "Kestävää teollisuutta, innovaatioita ja infrastruktuureja",
+      "goal10": "Eriarvoisuuden vähentäminen",
+      "goal11": "Kestävät kaupungit ja yhteisöt",
+      "goal12": "Vastuullista kuluttamista",
+      "goal13": "Ilmastotekoja",
+      "goal14": "Vedenalainen elämä",
+      "goal15": "Maanpäällinen elämä",
+      "goal16": "Rauha, oikeudenmukaisuus ja hyvä hallinto",
+      "goal17": "Yhteistyö ja kumppanuus"
+    }
+  }
+}

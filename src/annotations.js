@@ -1,10 +1,16 @@
 import {Vector3} from "three";
 import {Annotation} from "./annotation.js"
+import {language, lookup, lookupEnglish} from "./i18n.js";
 
 
 /**
  * Edit this to update the impact data
  */
+// English annotation name -> key in translations/*.json
+const annotationKeys = Object.fromEntries(
+    Object.entries(lookupEnglish("annotations") ?? {}).map(([key, a]) => [a.name, key])
+);
+
 const annotations = [
     {name: "Anchorage",
         model: "resources/anchor.glb",
@@ -438,7 +444,7 @@ const annotations = [
             To prevent biological growth in sea chest and piping, most cooling systems are connected to a marine growth protection system, where the most common systems release copper ions as a result of electrolysis.
         </p>
         <p>
-            There is limited data on how much copper that is being consumed and discharged to the marine environment, but recent findings suggest that effective dosages need to be 2-3 orders of magnitude higher than manufacturer recommendations. Effective dosages have been reported to be in the range 156-1740 μg L-1, compared to the 2gL-1 recommended by the manufacturers” <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0025326X25002462">[1]</a>.
+            There is limited data on how much copper that is being consumed and discharged to the marine environment, but recent findings suggest that effective dosages need to be 2-3 orders of magnitude higher than manufacturer recommendations. Effective dosages have been reported to be in the range 156-1740 μg L-1, compared to the 2 μg L-1 recommended by the manufacturers” <a target="_blank" href="https://www.sciencedirect.com/science/article/abs/pii/S0025326X25002462">[1]</a>.
         </p>
         `,
         // Seachest inlet
@@ -817,7 +823,112 @@ const annotations = [
         },
         sdgIcons: [12, 14]
     },
-].map((spec) => new Annotation(spec));
+].map((spec) => {
+    const annotation = new Annotation(localizeAnnotation(spec));
+    // The English spec, to translate from again when the language changes
+    annotation.sourceSpec = spec;
+    return annotation;
+});
+
+window.addEventListener("i18nchange", () => {
+    for (const annotation of annotations) {
+        annotation.setSpec(localizeAnnotation(annotation.sourceSpec));
+    }
+});
+
+
+/**
+ * Apply translations/<lang>.json to an annotation spec.
+ * Annotations are matched to their translation by their English name,
+ * which is also kept as spec.name since other code (and links inside the
+ * texts, e.g. selectAnnotationByName('Antifouling')) uses it as an id.
+ * The name to show is put in spec.title.
+ * English uses the texts above directly, so edits here always show up.
+ */
+function localizeAnnotation(spec) {
+    if (language === "en") return spec;
+
+    const key = annotationKeys[spec.name];
+    const tr = key && lookup(`annotations.${key}`);
+    if (!tr) return spec;
+
+    const out = {...spec, title: tr.name ?? spec.name};
+    const textFields = ["description", "environmentalImpact", "humanImpact", "references", "plotCaption"];
+    for (const field of textFields) {
+        if (spec[field] !== undefined && typeof tr[field] === "string") {
+            out[field] = tr[field];
+        }
+    }
+
+    if (spec.images && tr.images) {
+        const imageTexts = Object.values(tr.images);
+        out.images = spec.images.map((image, i) => {
+            const texts = imageTexts[i] ?? {};
+            const localized = {...image};
+            for (const field of ["header", "description", "attribution"]) {
+                if (typeof texts[field] === "string") localized[field] = texts[field];
+            }
+            return localized;
+        });
+    }
+
+    if (spec.plotSpec && tr.chart) {
+        out.plotSpec = localizeChart(spec.plotSpec, tr.chart, lookupEnglish(`annotations.${key}.chart`));
+    }
+
+    return out;
+}
+
+/**
+ * Translate titles, tooltips and category values of a Vega-Lite spec
+ * @param {Object} plotSpec Original (English) spec
+ * @param {Object} tr Translated "chart" section
+ * @param {Object} en English "chart" section, used to find category values
+ */
+function localizeChart(plotSpec, tr, en = {}) {
+    const spec = structuredClone(plotSpec);
+    const encoding = spec.encoding ?? {};
+    const trEncoding = tr.encoding ?? {};
+
+    if (tr.description && spec.description) spec.description = tr.description;
+
+    for (const channel of ["x", "y", "color"]) {
+        if (encoding[channel] && trEncoding[channel]?.title) {
+            encoding[channel].title = trEncoding[channel].title;
+        }
+    }
+
+    // Tooltip entries are listed in the same order as in the spec
+    if (Array.isArray(encoding.tooltip) && trEncoding.tooltip) {
+        const titles = Object.values(trEncoding.tooltip).map(v => v?.title);
+        encoding.tooltip.forEach((tooltip, i) => {
+            if (titles[i]) tooltip.title = titles[i];
+        });
+    }
+
+    // Map English category values (e.g. "Atlantic") to translated ones
+    const categoryMap = new Map();
+    for (const [group, values] of Object.entries(en.categories ?? {})) {
+        for (const [key, englishValue] of Object.entries(values)) {
+            const translated = tr.categories?.[group]?.[key];
+            if (translated) categoryMap.set(englishValue, translated);
+        }
+    }
+    if (categoryMap.size > 0) {
+        const translate = v => (typeof v === "string" && categoryMap.has(v)) ? categoryMap.get(v) : v;
+        if (Array.isArray(spec.data?.values)) {
+            spec.data.values = spec.data.values.map(row => Object.fromEntries(
+                Object.entries(row).map(([k, v]) => [k, translate(v)])
+            ));
+        }
+        for (const channel of Object.values(encoding)) {
+            if (Array.isArray(channel?.sort)) channel.sort = channel.sort.map(translate);
+            if (Array.isArray(channel?.scale?.domain)) channel.scale.domain = channel.scale.domain.map(translate);
+        }
+    }
+
+    return spec;
+}
 
 
 export {annotations};

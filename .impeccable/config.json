@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T11:01:24.879Z",
+        "reason": "Claude: #imageModalImage src is set at runtime by populateImageModal() in src/annotation.js before the modal opens"
+      }
+    ]
+  }
+}

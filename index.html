@@ -40,49 +40,49 @@
 			<div>
 				<h1>Ship Ahoy!</h1>
 				<img id="loaderLogo" src="favicon.png"><br>
-				Loading: <progress id="loaderProgress" value="0" max="100" />
+				<span data-i18n="controls.loading">Loading:</span> <progress id="loaderProgress" value="0" max="100" />
 			</div>
 		</div>
 
 		<div id="startScreen" style="display:none">
 		<article class="pico">
 			<div class="start-body">
-				<h1 id="shipName"></h1>
 				<div class="selector-row">
+					<h1 id="shipName"></h1>
 
-
-					<div class="visual-wrap">
-						<div class="visual-stage">
-							<div class="preview-wrap visual-pane is-active">
-								<canvas id="previewCanvas"></canvas>
-								<button id="enterButton" class="primary enter-button" disabled>Enter</button>
+					<div class="visual-col">
+						<div class="visual-wrap">
+							<div class="visual-stage">
+								<div class="preview-wrap visual-pane is-active">
+									<img id="previewImage" alt="" decoding="async" draggable="false">
+								</div>
+								<div id="bgMapContainer" class="visual-pane"></div>
+								<div class="map-loading" role="status" aria-label="Loading" data-i18n-aria-label="controls.loading">
+									<span class="map-spinner"></span>
+								</div>
 							</div>
-							<div id="bgMapContainer" class="visual-pane"></div>
-							<button id="prevShip" class="arrow" aria-label="Previous ship" type="button"></button>
-							<button id="nextShip" class="arrow" aria-label="Next ship" type="button"></button>
+							<div class="view-tools">
+								<button id="toggleStartView" class="view-toggle" type="button" aria-pressed="false" data-i18n="selector.showMap">Show map</button>
+								<button id="mapInfoButton" class="map-info-button" type="button" title="Ship information" aria-label="Ship information" data-i18n-title="selector.shipInformation" data-i18n-aria-label="selector.shipInformation"></button>
+							</div>
+							<button id="prevShip" class="arrow" aria-label="Previous ship" data-i18n-aria-label="selector.previousShip" type="button"></button>
+							<button id="nextShip" class="arrow" aria-label="Next ship" data-i18n-aria-label="selector.nextShip" type="button"></button>
 						</div>
-						<button id="mapInfoButton" class="map-info-button" type="button" title="Ship information"></button>
-						<button id="toggleStartView" class="view-toggle" type="button" aria-pressed="false">Show map</button>
+						<button id="enterButton" class="primary enter-button" type="button" data-i18n="controls.enter">Enter</button>
 					</div>
+
 					<div class="stats-wrap">
-						<div id="hudBars" class="hud-bars" aria-label="Ship stats"></div>
+						<div id="hudBars" class="hud-bars" aria-label="Ship stats" data-i18n-aria-label="selector.shipStats"></div>
 					</div>
 
+					<div id="shipDesc" class="ship-desc" aria-live="polite"></div>
 				</div>
-
-				<div class="info-row">
-					<div id="shipDesc" class="ship-desc"></div>
-				</div>
-
 			</div>
 		</article>
 	</div>
 
 	<div id="main">
-		<button id="seaMovementButton" class="pico secondary" type="button" title="Pause sea movement" aria-pressed="true" style="display:none">
-			<img src="resources/waves_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Sea movement" width="24" height="24">
-		</button>
-		<button id="backButton" class="pico secondary" style="display:none">↩︎ Change ship</button>
+		<button id="backButton" class="pico secondary" style="display:none" data-i18n="controls.changeShip">↩︎ Change ship</button>
 		<div id="threeContainer"></div>
 		<div id="annotationLabel" class="annotation"></div>
 		<div id="infobox" style="visibility:hidden">
@@ -99,13 +99,13 @@
 	<div class="pico">
 		<div id="titleboxWrapper" style="display:none">
 			<article id="titlebox">
-				<h1>Ship Ahoy!</h1>
-				<p>
+				<h1 data-i18n="app.name">Ship Ahoy!</h1>
+				<p data-i18n="app.tagline">
 					Navigating away from limited visibility, to unveil the environmental pressures and impacts from
 					maritime
 					transport.
 				</p>
-				<small>
+				<small data-i18n="app.contact">
 					This is still a work in progress! If you have any questions or if you want to contribute,
 					please contact Ida-Maja Hassellöv <br>(<a
 						href="mailto:ida-maja@chalmers.se">ida-maja@chalmers.se</a>).
@@ -113,7 +113,7 @@
 			</article>
 
 			<button id="acknowledgementButton" class="pico secondary"
-				onclick="document.getElementById('acknowledgementModal').open = true">
+				onclick="document.getElementById('acknowledgementModal').open = true" data-i18n="acknowledgements.button">
 				Acknowledgements
 			</button>
 		</div>
@@ -121,13 +121,13 @@
 		<dialog id="acknowledgementModal">
 			<article>
 				<header>
-					<button aria-label="Close" rel="prev"
+					<button aria-label="Close" data-i18n-aria-label="controls.close" rel="prev"
 						onclick="document.getElementById('acknowledgementModal').open = false"></button>
-					<p><strong>Acknowledgements</strong></p>
+					<p data-i18n="acknowledgements.heading"><strong>Acknowledgements</strong></p>
 				</header>
 				<p>
-				<article>Thank you to everyone who have contributed with content for this project! </article>
-				<article>Special thanks to: Anna Lunde Hermansson,
+				<article data-i18n="acknowledgements.thanks">Thank you to everyone who have contributed with content for this project! </article>
+				<article data-i18n="acknowledgements.contributors">Special thanks to: Anna Lunde Hermansson,
 							Dr Jessica Redfern,
 							Dr Erik Ytreberg,
 							Dr Fayas Kanchiralla,
@@ -139,16 +139,19 @@
 							Dr Selma Brynolf
 				</article>
 
-				This application was developed as part of an <a target="_blank" href="https://infravis.se/">InfraVis</a>
+				<span data-i18n="acknowledgements.project">This application was developed as part of an <a target="_blank" href="https://infravis.se/">InfraVis</a>
 				visualisation support project. <a target="_blank" href="https://github.com/Akodiat/shipAhoy/">Source
-					code</a>
+					code</a></span>
+				<p class="ack-translation" data-i18n="acknowledgements.translation">
+					Finnish language edition: the translation was produced as part of the WATERWAYS project, funded by the Strategic Research Council of Finland.
+				</p>
 
-				<p>
+				<p data-i18n="acknowledgements.dischargeData">
 					Discharge data &copy; Jalkanen et al: <a target="_blank"
 						href="https://zenodo.org/records/4063643">10.5281/zenodo.4063643</a>.
 				</p>
 
-				<p>
+				<p data-i18n="acknowledgements.mapData">
 					Map data &copy; <a target="_blank" href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>
 					and <a target="_blank" href="http://www.openseamap.org">OpenSeaMap</a> contributors. Marine areas
 					&copy; <a target="_blank"
@@ -161,7 +164,7 @@
 		<dialog id="imageModal">
 			<article>
 				<header>
-					<button aria-label="Close" rel="prev"
+					<button aria-label="Close" data-i18n-aria-label="controls.close" rel="prev"
 						onclick="document.getElementById('imageModal').open = false"></button>
 					<p><strong id="imageModalHeader"></strong></p>
 				</header>
@@ -175,6 +178,15 @@
 				</small>
 			</article>
 		</dialog>
+	</div>
+
+	<div class="pico" id="topControls">
+		<button id="seaMovementButton" class="pico secondary" type="button" title="Pause sea movement" data-i18n-title="controls.pauseSeaMovement" aria-pressed="true" style="display:none">
+			<img src="resources/waves_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg" alt="Sea movement" data-i18n-alt="controls.seaMovement" width="24" height="24">
+		</button>
+		<div id="languageSwitcher">
+			<select id="languageSelect" aria-label="Language" title="Language"></select>
+		</div>
 	</div>
 
 	<script type="module" src="src/startScreen.js"></script>

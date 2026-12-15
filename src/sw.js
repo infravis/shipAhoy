@@ -12,6 +12,12 @@ self.addEventListener("install", async event => {
     cache.add("./annotation.js");
     cache.add("./avscWorker.js");
     cache.add("./heatmapWorker.js");
+    cache.add("./i18n.js");
+    cache.add("../translations/en.json");
+    cache.add("../resources/previews/container.webp");
+    cache.add("../resources/previews/cruise.webp");
+    cache.add("../resources/previews/tanker.webp");
+    cache.add("../translations/fi.json");
     cache.add("./Lut.js");
     cache.add("./main.js");
     cache.add("./map.js");
